@@ -1028,3 +1028,77 @@
   background: rgba(148, 163, 184, 0.16);
   color: #e2e8f0;
 }
+
+/* Section 3 — Supply Conclusion */
+.wxm-conclusion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.wxm-conclusion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 820px) {
+  .wxm-conclusion-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wxm-conclusion-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-top: 2px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.wxm-conclusion-card.is-circulating {
+  border-top-color: #22c55e;
+}
+
+.wxm-conclusion-card.is-unmoved {
+  border-top-color: #38bdf8;
+}
+
+.wxm-conclusion-card.is-locked {
+  border-top-color: #64748b;
+}
+
+.wxm-conclusion-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.35rem;
+}
+
+.wxm-conclusion-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.45rem;
+}
+
+.wxm-conclusion-pct {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  background: rgba(148, 163, 184, 0.12);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.wxm-conclusion-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}

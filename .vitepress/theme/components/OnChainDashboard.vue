@@ -131,6 +131,45 @@ const treasuryUnlocked = computed(() => TREASURY_ALLOCATION * linearProgress(TOK
 const marketHeld = computed(() => Math.min(MARKET_ALLOCATION, bootstrapHeldWxm.value))
 const marketDeployed = computed(() => Math.max(0, MARKET_ALLOCATION - marketHeld.value))
 
+/* Conclusion — 100M breakdown: Circulating vs Unlocked-but-Unmoved vs Locked/Reserve */
+const supplyConclusion = computed(() => {
+  const claimedRewards = rewardsBucket.value.claimed
+  const poolRewards = rewardsBucket.value.pool
+  const reserveRewards = rewardsBucket.value.reserve
+
+  const supportersWithdrawn = supportersLive.value.hasLive
+    ? supportersLive.value.withdrawn
+    : supportersUnlocked.value
+  const supportersUnlockedUnmoved = supportersLive.value.hasLive
+    ? supportersLive.value.unlockedStillUnmoved
+    : 0
+  const supportersLocked = Math.max(0, SUPPORTERS_ALLOCATION - supportersUnlocked.value)
+
+  const treasuryLocked = Math.max(0, TREASURY_ALLOCATION - treasuryUnlocked.value)
+  const treasuryUnlockedUnmoved = treasuryUnlocked.value
+
+  const circulating = claimedRewards + marketDeployed.value + supportersWithdrawn
+  const unlockedUnmoved =
+    poolRewards + supportersUnlockedUnmoved + treasuryUnlockedUnmoved + marketHeld.value
+  const lockedReserve = Math.max(0, MAX_SUPPLY - circulating - unlockedUnmoved)
+
+  return {
+    circulating,
+    unlockedUnmoved,
+    lockedReserve,
+    claimedRewards,
+    marketDeployed: marketDeployed.value,
+    supportersWithdrawn,
+    poolRewards,
+    supportersUnlockedUnmoved,
+    treasuryUnlockedUnmoved,
+    marketHeld: marketHeld.value,
+    reserveRewards,
+    supportersLocked,
+    treasuryLocked
+  }
+})
+
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`
 const pctLabel = (v: number, total: number) => `${Math.round((v / total) * 100)}%`
 
@@ -358,74 +397,8 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- 2. Where we are -->
-        <div class="wxm-tk-step-label"><span>2</span> Where we are &middot; 10-year station rewards runway, May 2024 → 2034</div>
-        <div class="wxm-timeline">
-          <div class="wxm-timeline-track">
-            <div class="wxm-timeline-fill" :style="{ width: `${(runwayProgress * 100).toFixed(2)}%` }"></div>
-            <span
-              v-for="m in milestones"
-              :key="m.title"
-              class="wxm-timeline-tick"
-              :class="`is-${m.status}`"
-              :style="{ left: m.pos }"
-              :title="`${m.label} · ${m.title}`"
-            ></span>
-            <div class="wxm-timeline-now" :style="{ left: `${(runwayProgress * 100).toFixed(2)}%` }">
-              <span class="wxm-timeline-now-flag">Today &middot; {{ nowLabel }}</span>
-            </div>
-          </div>
-          <div class="wxm-timeline-ends">
-            <span>May 2024 &middot; Launch</span>
-            <span>{{ Math.round(runwayProgress * 100) }}% of runway elapsed</span>
-            <span>2034 &middot; Runway end</span>
-          </div>
-        </div>
-        <div class="wxm-milestones">
-          <div class="wxm-milestone-col">
-            <div class="wxm-milestone-head is-done">Completed</div>
-            <div v-for="m in doneMilestones" :key="m.title" class="wxm-milestone is-done">
-              <span class="wxm-milestone-date">{{ m.label }}</span>
-              <span class="wxm-milestone-title">{{ m.title }}</span>
-              <span class="wxm-milestone-note">{{ m.note }}</span>
-            </div>
-          </div>
-          <div class="wxm-milestone-col wxm-milestone-now-col">
-            <div class="wxm-milestone-head is-now">Now &middot; {{ nowLabel }}</div>
-            <div class="wxm-milestone is-now">
-              <span class="wxm-milestone-title">Daily rewards live &middot; Year {{ runwayYearLabel }} of 10</span>
-              <span class="wxm-milestone-note">≈{{ formatWxm(rewardsBucket.avgDaily, 0) }} WXM/day to {{ formatInt(stats.network.activeStations) }} active stations</span>
-            </div>
-            <div class="wxm-milestone is-now">
-              <span class="wxm-milestone-title">
-                Supporters: {{ supportersLive.hasLive ? `${pctLabel(supportersLive.untouched, SUPPORTERS_ALLOCATION)} untouched on-chain` : supportersPhase.toLowerCase() }}
-              </span>
-              <span class="wxm-milestone-note">
-                <template v-if="supportersLive.hasLive">
-                  {{ formatCompactWxm(supportersLive.hedgey) }} in Hedgey vaults + {{ formatCompactWxm(supportersLive.safes) }} in vesting Safes (despite {{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} unlocked)
-                </template>
-                <template v-else>
-                  {{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} of 30M unlocked by schedule
-                </template>
-              </span>
-            </div>
-            <div class="wxm-milestone is-now">
-              <span class="wxm-milestone-title">Treasury: linear unlock</span>
-              <span class="wxm-milestone-note">{{ pctLabel(treasuryUnlocked, TREASURY_ALLOCATION) }} of 10M unlocked by schedule</span>
-            </div>
-          </div>
-          <div class="wxm-milestone-col">
-            <div class="wxm-milestone-head is-next">Ahead</div>
-            <div v-for="m in nextMilestones" :key="m.title" class="wxm-milestone is-next">
-              <span class="wxm-milestone-date">{{ m.label }}</span>
-              <span class="wxm-milestone-title">{{ m.title }}</span>
-              <span class="wxm-milestone-note">{{ m.note }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Bucket by bucket -->
-        <div class="wxm-tk-step-label"><span>3</span> Bucket by bucket &middot; original allocation vs. live status</div>
+        <!-- 2. Bucket by bucket -->
+        <div class="wxm-tk-step-label"><span>2</span> Bucket by bucket &middot; original allocation vs. live status</div>
         <div class="wxm-bucket-grid">
           <!-- Rewards -->
           <div class="wxm-bucket" :style="{ '--wxm-bucket-accent': COLORS.rewards }">
@@ -547,6 +520,76 @@ onBeforeUnmount(() => {
             <div class="wxm-bucket-status">
               <span class="wxm-status-badge is-live">Live</span>
               {{ pctLabel(marketDeployed, MARKET_ALLOCATION) }} deployed &middot; remainder held on Arbitrum + Ethereum
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Conclusion: Circulating vs Unlocked-but-Unmoved vs Locked -->
+        <div class="wxm-tk-step-label"><span>3</span> Bottom line &middot; what is actually circulating vs. unlocked &amp; unmoved</div>
+        <div class="wxm-conclusion">
+          <div class="wxm-alloc-strip wxm-conclusion-strip" role="img" aria-label="100M WXM live supply breakdown: circulating, unlocked but unmoved, and locked reserve">
+            <div
+              class="wxm-alloc-seg"
+              :style="{ width: pct(supplyConclusion.circulating, MAX_SUPPLY), background: '#22c55e' }"
+            >
+              <span class="wxm-alloc-pct">{{ pctLabel(supplyConclusion.circulating, MAX_SUPPLY) }}</span>
+            </div>
+            <div
+              class="wxm-alloc-seg"
+              :style="{ width: pct(supplyConclusion.unlockedUnmoved, MAX_SUPPLY), background: '#38bdf8' }"
+            >
+              <span class="wxm-alloc-pct">{{ pctLabel(supplyConclusion.unlockedUnmoved, MAX_SUPPLY) }}</span>
+            </div>
+            <div
+              class="wxm-alloc-seg"
+              :style="{ width: pct(supplyConclusion.lockedReserve, MAX_SUPPLY), background: '#475569' }"
+            >
+              <span class="wxm-alloc-pct">{{ pctLabel(supplyConclusion.lockedReserve, MAX_SUPPLY) }}</span>
+            </div>
+          </div>
+
+          <div class="wxm-conclusion-grid">
+            <div class="wxm-conclusion-card is-circulating">
+              <div class="wxm-conclusion-label">In Circulation</div>
+              <div class="wxm-conclusion-value">
+                {{ formatCompactWxm(supplyConclusion.circulating) }} <span class="wxm-unit">WXM</span>
+                <span class="wxm-conclusion-pct">{{ pctLabel(supplyConclusion.circulating, MAX_SUPPLY) }}</span>
+              </div>
+              <div class="wxm-conclusion-desc">
+                Actually left protocol vaults &amp; vesting contracts:
+                {{ formatCompactWxm(supplyConclusion.claimedRewards) }} claimed station rewards +
+                {{ formatCompactWxm(supplyConclusion.marketDeployed) }} market supply +
+                {{ formatCompactWxm(supplyConclusion.supportersWithdrawn) }} withdrawn by supporters.
+              </div>
+            </div>
+
+            <div class="wxm-conclusion-card is-unmoved">
+              <div class="wxm-conclusion-label">Unlocked / Claimable, Still Unmoved</div>
+              <div class="wxm-conclusion-value">
+                {{ formatCompactWxm(supplyConclusion.unlockedUnmoved) }} <span class="wxm-unit">WXM</span>
+                <span class="wxm-conclusion-pct">{{ pctLabel(supplyConclusion.unlockedUnmoved, MAX_SUPPLY) }}</span>
+              </div>
+              <div class="wxm-conclusion-desc">
+                Eligible to move today yet untouched on-chain:
+                {{ formatCompactWxm(supplyConclusion.supportersUnlockedUnmoved) }} unlocked in Hedgey &amp; vesting Safes +
+                {{ formatCompactWxm(supplyConclusion.poolRewards) }} claimable in Rewards Pool +
+                {{ formatCompactWxm(supplyConclusion.treasuryUnlockedUnmoved) }} unlocked Treasury +
+                {{ formatCompactWxm(supplyConclusion.marketHeld) }} Bootstrap held.
+              </div>
+            </div>
+
+            <div class="wxm-conclusion-card is-locked">
+              <div class="wxm-conclusion-label">Locked &amp; Future Emissions Reserve</div>
+              <div class="wxm-conclusion-value">
+                {{ formatCompactWxm(supplyConclusion.lockedReserve) }} <span class="wxm-unit">WXM</span>
+                <span class="wxm-conclusion-pct">{{ pctLabel(supplyConclusion.lockedReserve, MAX_SUPPLY) }}</span>
+              </div>
+              <div class="wxm-conclusion-desc">
+                Reserved for future distribution:
+                {{ formatCompactWxm(supplyConclusion.reserveRewards) }} station rewards through 2034 +
+                {{ formatCompactWxm(supplyConclusion.supportersLocked) }} unvested supporters +
+                {{ formatCompactWxm(supplyConclusion.treasuryLocked) }} locked treasury.
+              </div>
             </div>
           </div>
         </div>
