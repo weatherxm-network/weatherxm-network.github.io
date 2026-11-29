@@ -1,13 +1,11 @@
-# Workflow for building and deploying the VitePress site to GitHub Pages
+# Workflow for fetching fresh on-chain stats, building VitePress, and deploying to GitHub Pages
 name: Deploy VitePress site to Pages
 
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Update On-Chain & Network Stats"]
-    types: [completed]
-    branches: [main]
+  schedule:
+    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,13 +19,11 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -38,6 +34,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      - name: Fetch live on-chain & network stats
+        run: node scripts/fetch-onchain-stats.mjs
       - name: Build with VitePress
         run: |
           npm run docs:build
