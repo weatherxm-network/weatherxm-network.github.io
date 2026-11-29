@@ -2,7 +2,7 @@ name: Update On-Chain & Network Stats
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -34,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/stats.json
-          git commit -m "chore: update on-chain & network stats [skip ci]"
+          git commit -m "chore: update on-chain & network stats"
           git push origin main
