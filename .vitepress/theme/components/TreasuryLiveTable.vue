@@ -58,7 +58,7 @@ const chainClass = (chain: string) => {
           <span class="wxm-eq-op">=</span>
           <span class="wxm-eq-term wxm-eq-total">
             <span class="wxm-eq-label">Total Undistributed</span>
-            <strong>{{ formatWxm(stats.rewards.totalUndistributedWxm, 0) }} WXM</strong>
+            <strong>{{ formatWxm(stats.rewards.totalUndistributedWxm, 0) }} <span class="wxm-unit">WXM</span></strong>
           </span>
         </div>
       </div>
@@ -68,37 +68,28 @@ const chainClass = (chain: string) => {
           <thead>
             <tr>
               <th>Wallet</th>
-              <th>Chain</th>
               <th>Type</th>
-              <th class="wxm-num">WXM Balance</th>
-              <th class="wxm-num">USDC Balance</th>
-              <th>Address</th>
+              <th class="wxm-num">Balance</th>
+              <th class="wxm-num">Address</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="wallet in stats.wallets" :key="`${wallet.chain}-${wallet.address}`">
               <td>
                 <div class="wxm-wallet-name">{{ wallet.name }}</div>
-                <span v-if="wallet.ens" class="wxm-ens-badge">{{ wallet.ens }}</span>
-              </td>
-              <td>
-                <span class="wxm-chain-pill" :class="chainClass(wallet.chain)">
-                  {{ wallet.chain }}
-                </span>
+                <div class="wxm-wallet-tags">
+                  <span class="wxm-chain-pill" :class="chainClass(wallet.chain)">{{ wallet.chain }}</span>
+                  <span v-if="wallet.ens" class="wxm-ens-badge">{{ wallet.ens }}</span>
+                </div>
               </td>
               <td>
                 <span class="wxm-type-text">{{ wallet.type }}</span>
               </td>
               <td class="wxm-num wxm-mono">
-                {{ formatWxm(getWalletWxm(wallet), 0) }} WXM
+                <div class="wxm-bal-main">{{ formatWxm(getWalletWxm(wallet), 0) }} <span class="wxm-bal-unit">WXM</span></div>
+                <div v-if="getWalletUsdc(wallet) > 0" class="wxm-bal-sub">+ {{ formatUsdc(getWalletUsdc(wallet)) }} USDC</div>
               </td>
-              <td class="wxm-num wxm-mono">
-                <template v-if="getWalletUsdc(wallet) > 0">
-                  {{ formatUsdc(getWalletUsdc(wallet)) }} USDC
-                </template>
-                <span v-else class="wxm-muted">—</span>
-              </td>
-              <td>
+              <td class="wxm-num">
                 <a
                   class="wxm-address-link"
                   :href="getWalletExplorerUrl(wallet)"

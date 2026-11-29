@@ -180,28 +180,6 @@ const allocationStrip = [
   { key: 'market', label: 'Market Supply', amount: MARKET_ALLOCATION, color: COLORS.market }
 ]
 
-type MilestoneStatus = 'done' | 'now' | 'next'
-const milestones = computed(() => {
-  const now = nowMs.value
-  const list: { date: number; label: string; title: string; note: string }[] = [
-    { date: TOKEN_LAUNCH, label: 'May 2024', title: 'Token Launch', note: 'Daily station rewards start on Arbitrum' },
-    { date: SUPPORTERS_CLIFF, label: 'May 2025', title: 'Supporter Cliff Ends', note: 'Linear unlock begins' },
-    { date: Date.UTC(2025, 6, 31), label: 'Jul 2025', title: 'Beta Rewards Completed', note: '≈3.2M WXM paid to beta owners' },
-    { date: Date.UTC(2026, 1, 19), label: 'Feb 2026', title: 'WIP-004 SPV Live', note: 'Station Photo Verification & QoD rewards' },
-    { date: SUPPORTERS_END, label: 'May 2028', title: 'Supporters Fully Vested', note: '30M schedule complete' },
-    { date: TREASURY_END, label: 'May 2029', title: 'Treasury Fully Unlocked', note: '10M schedule complete' },
-    { date: REWARDS_END, label: '2034', title: 'Rewards Runway Complete', note: '10 years of station rewards' }
-  ]
-  const span = REWARDS_END - TOKEN_LAUNCH
-  return list.map((m) => ({
-    ...m,
-    pos: `${(clamp01((m.date - TOKEN_LAUNCH) / span) * 100).toFixed(2)}%`,
-    status: (m.date <= now ? 'done' : 'next') as MilestoneStatus
-  }))
-})
-const doneMilestones = computed(() => milestones.value.filter((m) => m.status === 'done'))
-const nextMilestones = computed(() => milestones.value.filter((m) => m.status === 'next'))
-
 const avgQodFormatted = computed(() => {
   const val = stats.value?.network?.avgQod
   if (val === undefined || val === null) return '—'

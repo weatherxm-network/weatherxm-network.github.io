@@ -187,12 +187,12 @@ onBeforeUnmount(() => {
         <div class="wxm-claims-balances">
           <div class="wxm-claims-stat">
             <span class="wxm-claims-label">Rewards Pool (Ready to Claim)</span>
-            <strong class="wxm-claims-val">{{ formatWxm(stats.rewards.poolBalanceWxm, 0) }} WXM</strong>
+            <strong class="wxm-claims-val">{{ formatWxm(stats.rewards.poolBalanceWxm, 0) }} <span class="wxm-unit">WXM</span></strong>
           </div>
-          <div class="wxm-claims-divider"></div>
+          <div class="wxm-claims-divider" aria-hidden="true"></div>
           <div class="wxm-claims-stat">
             <span class="wxm-claims-label">Rewards Vault Reserve</span>
-            <strong class="wxm-claims-val">{{ formatWxm(stats.rewards.vaultBalanceWxm, 0) }} WXM</strong>
+            <strong class="wxm-claims-val">{{ formatWxm(stats.rewards.vaultBalanceWxm, 0) }} <span class="wxm-unit">WXM</span></strong>
           </div>
         </div>
         <div class="wxm-claims-actions">
