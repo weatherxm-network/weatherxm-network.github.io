@@ -105,6 +105,24 @@ const supportersUnlocked = computed(() =>
 const supportersPhase = computed(() =>
   nowMs.value < SUPPORTERS_CLIFF ? 'In 1-year cliff' : nowMs.value < SUPPORTERS_END ? 'Linear unlock' : 'Fully unlocked'
 )
+const supportersLive = computed(() => {
+  const s = stats.value?.supporters
+  const hedgey = Number(s?.hedgeyTotalWxm ?? 0)
+  const safes = Number(s?.vestingsSafeWxm ?? 0) + Number(s?.esopSafeWxm ?? 0)
+  const untouched = Number(s?.totalUntouchedWxm ?? hedgey + safes)
+  const withdrawn = Number(s?.withdrawnWxm ?? Math.max(0, SUPPORTERS_ALLOCATION - untouched))
+  const unlockedStillUnmoved = Math.max(0, supportersUnlocked.value - withdrawn)
+  return {
+    hasLive: Boolean(s && untouched > 0),
+    hedgey,
+    safes,
+    untouched,
+    withdrawn,
+    unlockedStillUnmoved,
+    hedgeyVestingUrl: s?.hedgeyVestingExplorerUrl,
+    hedgeyLockupUrl: s?.hedgeyLockupExplorerUrl
+  }
+})
 
 /* Bucket 3 — Association Treasury (schedule: 5y linear) */
 const treasuryUnlocked = computed(() => TREASURY_ALLOCATION * linearProgress(TOKEN_LAUNCH, TREASURY_END))
@@ -130,7 +148,7 @@ const milestones = computed(() => {
     { date: TOKEN_LAUNCH, label: 'May 2024', title: 'Token Launch', note: 'Daily station rewards start on Arbitrum' },
     { date: SUPPORTERS_CLIFF, label: 'May 2025', title: 'Supporter Cliff Ends', note: 'Linear unlock begins' },
     { date: Date.UTC(2025, 6, 31), label: 'Jul 2025', title: 'Beta Rewards Completed', note: '≈3.2M WXM paid to beta owners' },
-    { date: Date.UTC(2026, 1, 1), label: 'Feb 2026', title: 'WIP-004 SPV Live', note: 'Governance & revenue structure' },
+    { date: Date.UTC(2026, 1, 19), label: 'Feb 2026', title: 'WIP-004 SPV Live', note: 'Station Photo Verification & QoD rewards' },
     { date: SUPPORTERS_END, label: 'May 2028', title: 'Supporters Fully Vested', note: '30M schedule complete' },
     { date: TREASURY_END, label: 'May 2029', title: 'Treasury Fully Unlocked', note: '10M schedule complete' },
     { date: REWARDS_END, label: '2034', title: 'Rewards Runway Complete', note: '10 years of station rewards' }
@@ -379,8 +397,17 @@ onBeforeUnmount(() => {
               <span class="wxm-milestone-note">≈{{ formatWxm(rewardsBucket.avgDaily, 0) }} WXM/day to {{ formatInt(stats.network.activeStations) }} active stations</span>
             </div>
             <div class="wxm-milestone is-now">
-              <span class="wxm-milestone-title">Supporters: {{ supportersPhase.toLowerCase() }}</span>
-              <span class="wxm-milestone-note">{{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} of 30M unlocked by schedule</span>
+              <span class="wxm-milestone-title">
+                Supporters: {{ supportersLive.hasLive ? `${pctLabel(supportersLive.untouched, SUPPORTERS_ALLOCATION)} untouched on-chain` : supportersPhase.toLowerCase() }}
+              </span>
+              <span class="wxm-milestone-note">
+                <template v-if="supportersLive.hasLive">
+                  {{ formatCompactWxm(supportersLive.hedgey) }} in Hedgey vaults + {{ formatCompactWxm(supportersLive.safes) }} in vesting Safes (despite {{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} unlocked)
+                </template>
+                <template v-else>
+                  {{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} of 30M unlocked by schedule
+                </template>
+              </span>
             </div>
             <div class="wxm-milestone is-now">
               <span class="wxm-milestone-title">Treasury: linear unlock</span>
@@ -430,15 +457,51 @@ onBeforeUnmount(() => {
               <div class="wxm-bucket-alloc">30M &middot; 30%</div>
             </div>
             <div class="wxm-bucket-rule">4-year linear vesting, 1-year cliff &middot; May 2024 → May 2028</div>
-            <div class="wxm-bucket-bar">
+            <div class="wxm-bucket-bar" v-if="supportersLive.hasLive">
+              <div :style="{ width: pct(supportersLive.hedgey, SUPPORTERS_ALLOCATION), background: '#38bdf8' }"></div>
+              <div :style="{ width: pct(supportersLive.safes, SUPPORTERS_ALLOCATION), background: '#64748b' }"></div>
+              <div :style="{ width: pct(supportersLive.withdrawn, SUPPORTERS_ALLOCATION), background: '#334155' }"></div>
+            </div>
+            <div class="wxm-bucket-bar" v-else>
               <div :style="{ width: pct(supportersUnlocked, SUPPORTERS_ALLOCATION), background: COLORS.unlocked }"></div>
               <div :style="{ width: pct(SUPPORTERS_ALLOCATION - supportersUnlocked, SUPPORTERS_ALLOCATION), background: COLORS.locked }"></div>
             </div>
-            <div class="wxm-bucket-rows">
+            <div class="wxm-bucket-rows" v-if="supportersLive.hasLive">
+              <div class="wxm-bucket-row">
+                <i style="background:#38bdf8"></i>
+                <span>
+                  Untouched in
+                  <a v-if="supportersLive.hedgeyVestingUrl" :href="supportersLive.hedgeyVestingUrl" target="_blank" rel="noopener noreferrer">Hedgey Finance</a>
+                  <template v-else>Hedgey Finance</template>
+                  vaults
+                </span>
+                <strong>{{ formatCompactWxm(supportersLive.hedgey) }}</strong>
+              </div>
+              <div class="wxm-bucket-row">
+                <i style="background:#64748b"></i>
+                <span>Held in Vesting &amp; ESOP Safes</span>
+                <strong>{{ formatCompactWxm(supportersLive.safes) }}</strong>
+              </div>
+              <div class="wxm-bucket-row">
+                <i style="background:#334155"></i>
+                <span>Withdrawn from vesting contracts</span>
+                <strong>{{ formatCompactWxm(supportersLive.withdrawn) }}</strong>
+              </div>
+              <div class="wxm-bucket-row is-highlight">
+                <i style="background:#22c55e"></i>
+                <span>Unlocked by schedule ({{ formatCompactWxm(supportersUnlocked) }}), still unmoved</span>
+                <strong>{{ formatCompactWxm(supportersLive.unlockedStillUnmoved) }}</strong>
+              </div>
+            </div>
+            <div class="wxm-bucket-rows" v-else>
               <div class="wxm-bucket-row"><i :style="{ background: COLORS.unlocked }"></i><span>Unlocked to date</span><strong>{{ formatCompactWxm(supportersUnlocked) }}</strong></div>
               <div class="wxm-bucket-row"><i :style="{ background: COLORS.locked }"></i><span>Still locked</span><strong>{{ formatCompactWxm(SUPPORTERS_ALLOCATION - supportersUnlocked) }}</strong></div>
             </div>
-            <div class="wxm-bucket-status">
+            <div class="wxm-bucket-status" v-if="supportersLive.hasLive">
+              <span class="wxm-status-badge is-live">Live</span>
+              {{ pctLabel(supportersLive.untouched, SUPPORTERS_ALLOCATION) }} remains untouched on Ethereum despite {{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} being unlocked
+            </div>
+            <div class="wxm-bucket-status" v-else>
               <span class="wxm-status-badge is-schedule">{{ supportersPhase }}</span>
               Cliff passed May 2025 &middot; fully vested May 2028
             </div>

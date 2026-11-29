@@ -54,6 +54,18 @@ export interface OnChainStats {
     activeWalletBalanceUsdc: number
     explorerUrl: string
   }
+  supporters?: {
+    allocationWxm: number
+    hedgeyVestingWxm: number
+    hedgeyLockupWxm: number
+    hedgeyTotalWxm: number
+    vestingsSafeWxm: number
+    esopSafeWxm: number
+    totalUntouchedWxm: number
+    withdrawnWxm: number
+    hedgeyVestingExplorerUrl: string
+    hedgeyLockupExplorerUrl: string
+  }
   token: {
     priceUsd: number
   }

@@ -282,6 +282,46 @@ const WALLET_DEFS = [
     purpose: 'Active DAO buyback wallet holding WXM and Arbitrum USDC',
     checkUsdc: true,
   },
+  {
+    key: 'hedgeyVestingEth',
+    name: 'Hedgey TokenVestingPlans',
+    ens: null,
+    chain: 'Ethereum',
+    address: '0x2CDE9919e81b20B4B33DD562a48a84b54C48F00C',
+    type: 'Hedgey Vault',
+    purpose: 'Initial Supporters linear vesting plans on Hedgey Finance',
+    checkUsdc: false,
+  },
+  {
+    key: 'hedgeyLockupEth',
+    name: 'Hedgey TokenLockupPlans',
+    ens: null,
+    chain: 'Ethereum',
+    address: '0x1961A23409CA59EEDCA6a99c97E4087DaD752486',
+    type: 'Hedgey Vault',
+    purpose: 'Initial Supporters non-revocable lockup plans on Hedgey Finance',
+    checkUsdc: false,
+  },
+  {
+    key: 'vestingsSafeEth',
+    name: 'Vestings Safe (Ethereum)',
+    ens: null,
+    chain: 'Ethereum',
+    address: '0x450757b5c248a8534cAEB23fEc522583f1f39E36',
+    type: 'Safe 4/6',
+    purpose: 'Initial Supporters vesting custody multisig',
+    checkUsdc: false,
+  },
+  {
+    key: 'esopSafeEth',
+    name: 'ESOP Safe (Ethereum)',
+    ens: null,
+    chain: 'Ethereum',
+    address: '0xE807Ba1f114bA2377682584D6EcB2EEbC5756D58',
+    type: 'Safe 2/3',
+    purpose: 'Team ESOP token custody multisig',
+    checkUsdc: false,
+  },
 ];
 
 async function main() {
@@ -401,6 +441,28 @@ async function main() {
       activeWalletBalanceUsdc: byKey.buybackArb.balanceUsdc,
       explorerUrl: byKey.buybackArb.explorerUrl,
     },
+    supporters: (() => {
+      const allocationWxm = 30_000_000;
+      const hedgeyVestingWxm = round(byKey.hedgeyVestingEth.balanceWxm, 2);
+      const hedgeyLockupWxm = round(byKey.hedgeyLockupEth.balanceWxm, 2);
+      const hedgeyTotalWxm = round(hedgeyVestingWxm + hedgeyLockupWxm, 2);
+      const vestingsSafeWxm = round(byKey.vestingsSafeEth.balanceWxm, 2);
+      const esopSafeWxm = round(byKey.esopSafeEth.balanceWxm, 2);
+      const totalUntouchedWxm = round(hedgeyTotalWxm + vestingsSafeWxm + esopSafeWxm, 2);
+      const withdrawnWxm = round(Math.max(0, allocationWxm - totalUntouchedWxm), 2);
+      return {
+        allocationWxm,
+        hedgeyVestingWxm,
+        hedgeyLockupWxm,
+        hedgeyTotalWxm,
+        vestingsSafeWxm,
+        esopSafeWxm,
+        totalUntouchedWxm,
+        withdrawnWxm,
+        hedgeyVestingExplorerUrl: `https://etherscan.io/token/${WXM_ETH_CONTRACT}?a=${byKey.hedgeyVestingEth.address}`,
+        hedgeyLockupExplorerUrl: `https://etherscan.io/token/${WXM_ETH_CONTRACT}?a=${byKey.hedgeyLockupEth.address}`,
+      };
+    })(),
     network: {
       totalStations: netGrowth.network_size ?? 0,
       activeStations: netHealth.active_stations ?? 0,

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T17:58:55.118Z",
+  "generatedAt": "2026-11-29T18:25:27.961Z",
   "blocks": {
-    "arbitrum": 528621181,
-    "ethereum": 26522563
+    "arbitrum": 528626632,
+    "ethereum": 26522695
   },
   "sources": {
     "arbitrumRpc": "https://arb1.arbitrum.io/rpc",
@@ -14,16 +14,16 @@
   "token": {
     "symbol": "WXM",
     "maxSupply": 100000000,
-    "priceUsd": 0.008452303784278916,
+    "priceUsd": 0.00845279180635003,
     "arbitrumContract": "0xB6093B61544572Ab42A0E43AF08aBaFD41bf25A6",
     "ethereumContract": "0xde654f497A563dd7A121c176a125dD2F11F13a83",
     "arbitrumSupply": 57333465.74
   },
   "rewards": {
-    "vaultBalanceWxm": 39050386,
-    "multisigBalanceWxm": 2230822.21,
-    "poolBalanceWxm": 5688884.1,
-    "totalUndistributedWxm": 46970092.31,
+    "vaultBalanceWxm": 39036140,
+    "multisigBalanceWxm": 2237070.85,
+    "poolBalanceWxm": 5696881.45,
+    "totalUndistributedWxm": 46970092.3,
     "totalAllocatedWxm": 13739913,
     "lastRunWxm": 8013,
     "last30DaysWxm": 194869,
@@ -186,12 +186,24 @@
     "activeWalletBalanceUsdc": 0,
     "explorerUrl": "https://arbiscan.io/address/0x22EB100addBE655f64a6cbA3b6a4F26021708b3F"
   },
+  "supporters": {
+    "allocationWxm": 30000000,
+    "hedgeyVestingWxm": 12952732.64,
+    "hedgeyLockupWxm": 6658906.25,
+    "hedgeyTotalWxm": 19611638.89,
+    "vestingsSafeWxm": 2754657,
+    "esopSafeWxm": 2014002.95,
+    "totalUntouchedWxm": 24380298.84,
+    "withdrawnWxm": 5619701.16,
+    "hedgeyVestingExplorerUrl": "https://etherscan.io/token/0xde654f497A563dd7A121c176a125dD2F11F13a83?a=0x2CDE9919e81b20B4B33DD562a48a84b54C48F00C",
+    "hedgeyLockupExplorerUrl": "https://etherscan.io/token/0xde654f497A563dd7A121c176a125dD2F11F13a83?a=0x1961A23409CA59EEDCA6a99c97E4087DaD752486"
+  },
   "network": {
-    "totalStations": 9873,
-    "activeStations": 5303,
+    "totalStations": 9874,
+    "activeStations": 5371,
     "highQualityStations": 4058,
     "avgQod": 85,
-    "uptimePct": 53,
+    "uptimePct": 54,
     "growth30d": [
       {
         "date": "2026-11-27",
@@ -203,7 +215,7 @@
       },
       {
         "date": "2026-11-29",
-        "stations": 9873
+        "stations": 9874
       }
     ],
     "health30d": [
@@ -217,7 +229,7 @@
       },
       {
         "date": "2026-11-29",
-        "uptime": 53
+        "uptime": 54
       }
     ]
   },
@@ -229,7 +241,7 @@
       "address": "0x93F1A412050BaB0C317844361E4cC801ED5aca72",
       "type": "Smart Contract",
       "purpose": "Primary reserve for station rewards emissions",
-      "balanceWxm": 39050386,
+      "balanceWxm": 39036140,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0x93F1A412050BaB0C317844361E4cC801ED5aca72"
     },
@@ -240,7 +252,7 @@
       "address": "0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b",
       "type": "Smart Contract",
       "purpose": "Active on-chain pool distributing daily station rewards",
-      "balanceWxm": 5688884.1,
+      "balanceWxm": 5696881.45,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b"
     },
@@ -251,7 +263,7 @@
       "address": "0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d",
       "type": "Safe Multisig",
       "purpose": "Operational multisig managing reward distribution runs",
-      "balanceWxm": 2230822.21,
+      "balanceWxm": 2237070.85,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d"
     },
@@ -353,6 +365,50 @@
       "balanceWxm": 0,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0x22EB100addBE655f64a6cbA3b6a4F26021708b3F"
+    },
+    {
+      "name": "Hedgey TokenVestingPlans",
+      "ens": null,
+      "chain": "Ethereum",
+      "address": "0x2CDE9919e81b20B4B33DD562a48a84b54C48F00C",
+      "type": "Hedgey Vault",
+      "purpose": "Initial Supporters linear vesting plans on Hedgey Finance",
+      "balanceWxm": 12952732.64,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0x2CDE9919e81b20B4B33DD562a48a84b54C48F00C"
+    },
+    {
+      "name": "Hedgey TokenLockupPlans",
+      "ens": null,
+      "chain": "Ethereum",
+      "address": "0x1961A23409CA59EEDCA6a99c97E4087DaD752486",
+      "type": "Hedgey Vault",
+      "purpose": "Initial Supporters non-revocable lockup plans on Hedgey Finance",
+      "balanceWxm": 6658906.25,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0x1961A23409CA59EEDCA6a99c97E4087DaD752486"
+    },
+    {
+      "name": "Vestings Safe (Ethereum)",
+      "ens": null,
+      "chain": "Ethereum",
+      "address": "0x450757b5c248a8534cAEB23fEc522583f1f39E36",
+      "type": "Safe 4/6",
+      "purpose": "Initial Supporters vesting custody multisig",
+      "balanceWxm": 2754657,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0x450757b5c248a8534cAEB23fEc522583f1f39E36"
+    },
+    {
+      "name": "ESOP Safe (Ethereum)",
+      "ens": null,
+      "chain": "Ethereum",
+      "address": "0xE807Ba1f114bA2377682584D6EcB2EEbC5756D58",
+      "type": "Safe 2/3",
+      "purpose": "Team ESOP token custody multisig",
+      "balanceWxm": 2014002.95,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0xE807Ba1f114bA2377682584D6EcB2EEbC5756D58"
     }
   ]
 }
