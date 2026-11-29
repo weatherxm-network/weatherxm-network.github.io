@@ -5,6 +5,9 @@ import DefaultTheme from 'vitepress/theme'
 import './mixpanel'
 import './style.css'
 import mixpanel from './mixpanel'
+import OnChainDashboard from './components/OnChainDashboard.vue'
+import TreasuryLiveTable from './components/TreasuryLiveTable.vue'
+import RewardsLiveCharts from './components/RewardsLiveCharts.vue'
 
 export default {
   extends: DefaultTheme,
@@ -14,6 +17,9 @@ export default {
     })
   },
   enhanceApp({ app, router, siteData }) {
+    app.component('OnChainDashboard', OnChainDashboard)
+    app.component('TreasuryLiveTable', TreasuryLiveTable)
+    app.component('RewardsLiveCharts', RewardsLiveCharts)
     mixpanel({app, router} as EnhanceAppContext)
   }
 } satisfies Theme

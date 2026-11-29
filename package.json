@@ -24,6 +24,7 @@
     "vitepress": "^1.6.4"
   },
   "dependencies": {
+    "echarts": "^6.1.0",
     "mixpanel-browser": "^2.69.1"
   },
   "engines": {

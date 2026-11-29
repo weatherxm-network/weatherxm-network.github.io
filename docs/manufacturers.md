@@ -1,47 +1,31 @@
 # WeatherXM Station Manufacturers
 
 ::: info Join Us!
-If you are interested to manufacture WeatherXM-compatible stations, [check the latest specs](/hw-specs-20240924.pdf) and
+If you are interested in manufacturing WeatherXM-compatible stations, [check the latest specs](/hw-specs-20240924.pdf) and
 contact us at partner@weatherxm.com.
 :::
 
-## A great opportunity
+## A Great Opportunity
 
-### Long-term: 1,000,000 weather stations
+### Global Network Scale
 
-Our long-term vision is to cover every corner of the world with weather stations. One million stations is
-a huge number, but DePIN projects are unlike what you may be used to. Helium has onboarded one million hotspots. We can do it too.
+Our long-term vision is to cover every corner of the world with hyperlocal weather stations. Today, the WeatherXM Network spans **~9,800+ deployed stations across 80+ countries**, proving decentralized physical infrastructure (DePIN) at global scale. [Check out the live network map](https://explorer.weatherxm.com)!
 
-### Short-term: 50,000 weather stations 
+### Hardware Diversity: Consumer to Industrial-Grade
 
-Our plan is to deploy 50,000 weather stations by the end of 2025. We have already deployed, or are in the process
-of deploying, 10,000 stations, and one of the biggest limitations is our ability to build and ship stations with a higher rate.
-[Check out the map](https://explorer.weatherxm.com)!
+WeatherXM supports a diverse ecosystem of weather hardware—from accessible consumer-grade stations to industrial and professional-grade stations with higher specifications, specialized sensors, and enterprise durability. Open hardware specifications ([latest specs PDF](/hw-specs-20240924.pdf)) allow approved manufacturers to build stations tailored to agricultural, maritime, urban, and meteorological use cases.
 
-### A station for every need
+## Expanding Underserved Regions
 
-Our current product line is limited to entry-level, consumer-grade stations. We have managed to offer stations that provide
-great value for money at the specific price range, but we have clients who need industrial-grade stations with higher specs and more capabilities.
+We collaborate with ecosystem partners and organizations to deploy weather stations in underserved regions—such as the Global South—where conventional meteorological coverage has historically been sparse. [Read about our 2,270-station Global South initiative](https://blog.weatherxm.com/2-270-weather-stations-for-the-global-south-0532a356e9ae).
 
-## New markets
+## Partner With Us
 
-We collaborated with companies in the space and crypto-exchanges, to create an innovative charity investment program targeted at deploying 
-weather sations in underserved areas. 
+The founding team built the initial WeatherXM stations to prove the model and kickstart the network.
 
-In 2024, our partners secured funds to deploy 2,200 WeatherXM stations in the Global South, in countries that have had very few weather stations, historically.
-[These deployments are in process](https://blog.weatherxm.com/2-270-weather-stations-for-the-global-south-0532a356e9ae),
-and we are planning an even larger program for 2025.
+**If you can manufacture certified hardware better, faster, or at scale, we are on your side and ready to support your integration.**
 
-## The founding team is on your side
-
-We had to build our stations in order to prove that they can be built, and in order to kickstart the project. And we will continue to do so
-as long as it takes. 
-
-But we are not hardware manufacturers. **If you can do it better, faster, cheaper, we are on your side, and we will be
-there to help you.**
-
-
-## List of current manufacturers
+## List of Current Manufacturers
 
 - [WeatherXM AG](https://weatherxm.com/shop)
 - [EXM PC](https://exm.gr)

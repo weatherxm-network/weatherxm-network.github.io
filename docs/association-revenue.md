@@ -10,18 +10,20 @@ The WeatherXM Network Association has two main sources of revenue:
 - **Device Onboarding Fees**: Fees collected ($100/station) from station manufacturers [for every station they build](/docs/weather-stations.html#onboarding-fees).
 
 
+## 2026 Revenue & On-Chain Tracking
+
+The 2026 commercial data license payments (WeatherXM AG and ORPHEUS AI B.V.) are recorded in the 2025 ledger below based on their settlement dates. Ongoing Association revenue flows to the [`revenue.weatherxm.eth`](https://arbiscan.io/address/0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326) Safe multisig (`0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326`, 5/7 threshold) and is tracked live on [Association Financials](/docs/association-financials).
+
 ## 2025 Revenue
 
-Current revenue for 2025: $75,000 and 200,000 WXM.
+Total revenue for 2025: $75,000 and 200,000 WXM.
 
-| Description | Amount | Currency | 
+| Description | Amount | Currency |
 |:-|-:|-:|
 | [Onboarding fees for 250 stations](https://arbiscan.io/tx/0x7ae189a05a1b9e2a2d762b83ef8774be07afbf5cf9b9d966b7c819d0313f5d74) | 25,000 | USDC |
 | [Onboarding fees for 500 stations](https://arbiscan.io/tx/0x6e2e453b62555d96f0cc0e54d7c374d392d6ca5561182fe9c9ec3c879d0206dc) | 50,000 | USDC |
 | [Commercial Data Licenses for 2026 (WeatherXM AG)](https://arbiscan.io/tx/0xc33bf5d334c801837ea54257ea01a794d360e2a62403038db2fd1b42feef4130) | 100,000 | WXM |
 | [Commercial Data Licenses for 2026 (ORPHEUS AI B.V.)](https://arbiscan.io/tx/0x08e10227543ee796443b9051cacb2315bb23915e4529e578a6eabc6ddf2b488e) | 100,000 | WXM |
-
-)) | 100,000 | WXM |
 
 
 

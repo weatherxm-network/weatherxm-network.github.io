@@ -1,0 +1,358 @@
+{
+  "generatedAt": "2026-11-29T17:58:55.118Z",
+  "blocks": {
+    "arbitrum": 528621181,
+    "ethereum": 26522563
+  },
+  "sources": {
+    "arbitrumRpc": "https://arb1.arbitrum.io/rpc",
+    "ethereumRpc": "https://ethereum-rpc.publicnode.com",
+    "networkApi": "https://api.weatherxm.com/api/v1/network/stats",
+    "priceApi": "https://coins.llama.fi/prices/current/arbitrum:0xB6093B61544572Ab42A0E43AF08aBaFD41bf25A6",
+    "scriptUrl": "https://github.com/weatherxm-network/weatherxm-network.github.io/blob/main/scripts/fetch-onchain-stats.mjs"
+  },
+  "token": {
+    "symbol": "WXM",
+    "maxSupply": 100000000,
+    "priceUsd": 0.008452303784278916,
+    "arbitrumContract": "0xB6093B61544572Ab42A0E43AF08aBaFD41bf25A6",
+    "ethereumContract": "0xde654f497A563dd7A121c176a125dD2F11F13a83",
+    "arbitrumSupply": 57333465.74
+  },
+  "rewards": {
+    "vaultBalanceWxm": 39050386,
+    "multisigBalanceWxm": 2230822.21,
+    "poolBalanceWxm": 5688884.1,
+    "totalUndistributedWxm": 46970092.31,
+    "totalAllocatedWxm": 13739913,
+    "lastRunWxm": 8013,
+    "last30DaysWxm": 194869,
+    "dailyHistory30d": [
+      {
+        "date": "2026-10-31",
+        "dailyWxm": 7791.9,
+        "allocatedWxm": 7791.9,
+        "cumulativeWxm": 13552835.82
+      },
+      {
+        "date": "2026-11-01",
+        "dailyWxm": 7821.02,
+        "allocatedWxm": 7821.02,
+        "cumulativeWxm": 13560656.83
+      },
+      {
+        "date": "2026-11-02",
+        "dailyWxm": 7828.65,
+        "allocatedWxm": 7828.65,
+        "cumulativeWxm": 13568485.48
+      },
+      {
+        "date": "2026-11-03",
+        "dailyWxm": 7817.5,
+        "allocatedWxm": 7817.5,
+        "cumulativeWxm": 13576302.98
+      },
+      {
+        "date": "2026-11-04",
+        "dailyWxm": 7790.84,
+        "allocatedWxm": 7790.84,
+        "cumulativeWxm": 13584093.82
+      },
+      {
+        "date": "2026-11-05",
+        "dailyWxm": 7845.56,
+        "allocatedWxm": 7845.56,
+        "cumulativeWxm": 13591939.38
+      },
+      {
+        "date": "2026-11-06",
+        "dailyWxm": 7750.2,
+        "allocatedWxm": 7750.2,
+        "cumulativeWxm": 13599689.58
+      },
+      {
+        "date": "2026-11-07",
+        "dailyWxm": 7835.81,
+        "allocatedWxm": 7835.81,
+        "cumulativeWxm": 13607525.38
+      },
+      {
+        "date": "2026-11-08",
+        "dailyWxm": 7816.57,
+        "allocatedWxm": 7816.57,
+        "cumulativeWxm": 13615341.95
+      },
+      {
+        "date": "2026-11-09",
+        "dailyWxm": 7750.19,
+        "allocatedWxm": 7750.19,
+        "cumulativeWxm": 13623092.14
+      },
+      {
+        "date": "2026-11-10",
+        "dailyWxm": 7788.79,
+        "allocatedWxm": 7788.79,
+        "cumulativeWxm": 13630880.92
+      },
+      {
+        "date": "2026-11-11",
+        "dailyWxm": 7760.22,
+        "allocatedWxm": 7760.22,
+        "cumulativeWxm": 13638641.15
+      },
+      {
+        "date": "2026-11-12",
+        "dailyWxm": 7659.87,
+        "allocatedWxm": 7659.87,
+        "cumulativeWxm": 13646301.02
+      },
+      {
+        "date": "2026-11-13",
+        "dailyWxm": 7693.24,
+        "allocatedWxm": 7693.24,
+        "cumulativeWxm": 13653994.26
+      },
+      {
+        "date": "2026-11-14",
+        "dailyWxm": 7692.75,
+        "allocatedWxm": 7692.75,
+        "cumulativeWxm": 13661687.01
+      },
+      {
+        "date": "2026-11-15",
+        "dailyWxm": 7697.51,
+        "allocatedWxm": 7697.51,
+        "cumulativeWxm": 13669384.52
+      },
+      {
+        "date": "2026-11-16",
+        "dailyWxm": 7715.37,
+        "allocatedWxm": 7715.37,
+        "cumulativeWxm": 13677099.89
+      },
+      {
+        "date": "2026-11-17",
+        "dailyWxm": 7738.19,
+        "allocatedWxm": 7738.19,
+        "cumulativeWxm": 13684838.08
+      },
+      {
+        "date": "2026-11-18",
+        "dailyWxm": 7738.99,
+        "allocatedWxm": 7738.99,
+        "cumulativeWxm": 13692577.07
+      },
+      {
+        "date": "2026-11-19",
+        "dailyWxm": 7742.44,
+        "allocatedWxm": 7742.44,
+        "cumulativeWxm": 13700319.51
+      },
+      {
+        "date": "2026-11-20",
+        "dailyWxm": 7841.65,
+        "allocatedWxm": 7841.65,
+        "cumulativeWxm": 13708161.16
+      },
+      {
+        "date": "2026-11-21",
+        "dailyWxm": 7863.32,
+        "allocatedWxm": 7863.32,
+        "cumulativeWxm": 13716024.48
+      },
+      {
+        "date": "2026-11-22",
+        "dailyWxm": 7944.2,
+        "allocatedWxm": 7944.2,
+        "cumulativeWxm": 13723968.68
+      },
+      {
+        "date": "2026-11-23",
+        "dailyWxm": 7932.09,
+        "allocatedWxm": 7932.09,
+        "cumulativeWxm": 13731900.78
+      },
+      {
+        "date": "2026-11-24",
+        "dailyWxm": 8013.09,
+        "allocatedWxm": 8013.09,
+        "cumulativeWxm": 13739913.86
+      }
+    ]
+  },
+  "buyback": {
+    "activeWallet": "0x22EB100addBE655f64a6cbA3b6a4F26021708b3F",
+    "activeWalletBalanceWxm": 0,
+    "activeWalletBalanceUsdc": 0,
+    "explorerUrl": "https://arbiscan.io/address/0x22EB100addBE655f64a6cbA3b6a4F26021708b3F"
+  },
+  "network": {
+    "totalStations": 9873,
+    "activeStations": 5303,
+    "highQualityStations": 4058,
+    "avgQod": 85,
+    "uptimePct": 53,
+    "growth30d": [
+      {
+        "date": "2026-11-27",
+        "stations": 9871
+      },
+      {
+        "date": "2026-11-28",
+        "stations": 9873
+      },
+      {
+        "date": "2026-11-29",
+        "stations": 9873
+      }
+    ],
+    "health30d": [
+      {
+        "date": "2026-11-27",
+        "uptime": 54
+      },
+      {
+        "date": "2026-11-28",
+        "uptime": 54
+      },
+      {
+        "date": "2026-11-29",
+        "uptime": 53
+      }
+    ]
+  },
+  "wallets": [
+    {
+      "name": "Rewards Vault",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0x93F1A412050BaB0C317844361E4cC801ED5aca72",
+      "type": "Smart Contract",
+      "purpose": "Primary reserve for station rewards emissions",
+      "balanceWxm": 39050386,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0x93F1A412050BaB0C317844361E4cC801ED5aca72"
+    },
+    {
+      "name": "Rewards Pool",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b",
+      "type": "Smart Contract",
+      "purpose": "Active on-chain pool distributing daily station rewards",
+      "balanceWxm": 5688884.1,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b"
+    },
+    {
+      "name": "Rewards Multisig",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d",
+      "type": "Safe Multisig",
+      "purpose": "Operational multisig managing reward distribution runs",
+      "balanceWxm": 2230822.21,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d"
+    },
+    {
+      "name": "Treasury (Arbitrum)",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3",
+      "type": "Vested",
+      "purpose": "Vested Arbitrum treasury reserve",
+      "balanceWxm": 254249,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3"
+    },
+    {
+      "name": "Treasury (Ethereum)",
+      "ens": "treasury.weatherxm.eth",
+      "chain": "Ethereum",
+      "address": "0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26",
+      "type": "Safe 5/8",
+      "purpose": "Ethereum DAO treasury multisig",
+      "balanceWxm": 10000000,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26"
+    },
+    {
+      "name": "Revenue (Arbitrum)",
+      "ens": "revenue.weatherxm.eth",
+      "chain": "Arbitrum",
+      "address": "0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326",
+      "type": "Safe 5/7",
+      "purpose": "Protocol revenue multisig on Arbitrum",
+      "balanceWxm": 300006,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326"
+    },
+    {
+      "name": "Revenue (Ethereum)",
+      "ens": "revenue.weatherxm.eth",
+      "chain": "Ethereum",
+      "address": "0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326",
+      "type": "Safe 5/7",
+      "purpose": "Protocol revenue multisig on Ethereum",
+      "balanceWxm": 0,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326"
+    },
+    {
+      "name": "Operational ARB",
+      "ens": "operations.weatherxm.eth",
+      "chain": "Arbitrum",
+      "address": "0x110008A4817bCa2072fc9CeA277c9C73802939C2",
+      "type": "Safe 2/4",
+      "purpose": "Operational multisig on Arbitrum",
+      "balanceWxm": 52602,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0x110008A4817bCa2072fc9CeA277c9C73802939C2"
+    },
+    {
+      "name": "Operational ETH",
+      "ens": "operations.weatherxm.eth",
+      "chain": "Ethereum",
+      "address": "0x35fe44D65b328245B1877F030eAc812B1F91d09a",
+      "type": "Safe 2/4",
+      "purpose": "Operational multisig on Ethereum",
+      "balanceWxm": 0,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0x35fe44D65b328245B1877F030eAc812B1F91d09a"
+    },
+    {
+      "name": "Market Bootstrap (Arbitrum)",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260",
+      "type": "Multisig / Wallet",
+      "purpose": "Liquidity & market bootstrap reserve on Arbitrum",
+      "balanceWxm": 1824024.26,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260"
+    },
+    {
+      "name": "Market Bootstrap (Ethereum)",
+      "ens": null,
+      "chain": "Ethereum",
+      "address": "0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260",
+      "type": "Multisig / Wallet",
+      "purpose": "Liquidity & market bootstrap reserve on Ethereum",
+      "balanceWxm": 515634,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://etherscan.io/address/0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260"
+    },
+    {
+      "name": "DAO Active Buyback Wallet",
+      "ens": null,
+      "chain": "Arbitrum",
+      "address": "0x22EB100addBE655f64a6cbA3b6a4F26021708b3F",
+      "type": "Smart Contract / Wallet",
+      "purpose": "Active DAO buyback wallet holding WXM and Arbitrum USDC",
+      "balanceWxm": 0,
+      "balanceUsdc": 0,
+      "explorerUrl": "https://arbiscan.io/address/0x22EB100addBE655f64a6cbA3b6a4F26021708b3F"
+    }
+  ]
+}

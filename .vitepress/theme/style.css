@@ -137,3 +137,438 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+/**
+ * WeatherXM On-Chain & Network Transparency Components
+ * -------------------------------------------------------------------------- */
+
+.wxm-dashboard {
+  max-width: 1152px;
+  margin: 2.5rem auto 1rem;
+  padding: 0 1.5rem;
+}
+
+.wxm-section-header {
+  margin-bottom: 1.5rem;
+}
+
+.wxm-section-header h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-top: none;
+  padding-top: 0;
+  background: linear-gradient(120deg, #ffffff 30%, #41d1ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wxm-section-subtitle {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.95rem;
+}
+
+.wxm-state-box {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.wxm-state-error {
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.wxm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .wxm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .wxm-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wxm-kpi-card {
+  position: relative;
+  padding: 1.15rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 108, 255, 0.22);
+  background: linear-gradient(180deg, rgba(30, 32, 42, 0.9) 0%, rgba(22, 22, 26, 0.95) 100%);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wxm-kpi-card:hover {
+  border-color: rgba(65, 209, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.wxm-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.45rem;
+}
+
+.wxm-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.wxm-unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #41d1ff;
+}
+
+.wxm-kpi-meta {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-2);
+}
+
+.wxm-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .wxm-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wxm-chart-panel {
+  padding: 1.15rem 1.25rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(22, 22, 28, 0.9);
+}
+
+.wxm-chart-panel-single {
+  margin-bottom: 1rem;
+}
+
+.wxm-chart-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.5rem;
+}
+
+.wxm-chart-canvas {
+  width: 100%;
+  height: 300px;
+}
+
+.wxm-provenance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+.wxm-provenance-compact {
+  margin-top: 1rem;
+}
+
+.wxm-provenance-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.wxm-provenance-links a {
+  color: #41d1ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.wxm-provenance-links a:hover {
+  text-decoration: underline;
+}
+
+/* Treasury Live Table */
+.wxm-treasury-wrapper {
+  margin: 1.5rem 0;
+}
+
+.wxm-reserve-summary {
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 108, 255, 0.28);
+  background: linear-gradient(120deg, rgba(100, 108, 255, 0.08), rgba(65, 209, 255, 0.06));
+  margin-bottom: 1.25rem;
+}
+
+.wxm-reserve-summary-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+  margin-bottom: 0.65rem;
+}
+
+.wxm-reserve-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.wxm-eq-term {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.wxm-eq-label {
+  font-size: 0.72rem;
+  color: var(--vp-c-text-2);
+}
+
+.wxm-eq-term strong {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-1);
+}
+
+.wxm-eq-total strong {
+  color: #41d1ff;
+}
+
+.wxm-eq-op {
+  color: var(--vp-c-text-3);
+  font-weight: 600;
+}
+
+.wxm-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: rgba(22, 22, 28, 0.85);
+}
+
+.wxm-treasury-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+  display: table !important;
+  font-size: 0.88rem;
+}
+
+.wxm-treasury-table th,
+.wxm-treasury-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.wxm-treasury-table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wxm-treasury-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wxm-treasury-table th.wxm-num,
+.wxm-treasury-table td.wxm-num {
+  text-align: right;
+}
+
+.wxm-mono {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wxm-wallet-name {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.wxm-ens-badge {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #c4b5fd;
+  background: rgba(189, 52, 254, 0.14);
+  border: 1px solid rgba(189, 52, 254, 0.3);
+}
+
+.wxm-chain-pill {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wxm-chain-arbitrum {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.wxm-chain-ethereum {
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+.wxm-chain-default {
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+}
+
+.wxm-type-text {
+  color: var(--vp-c-text-2);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.wxm-address-link {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  color: #41d1ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wxm-address-link:hover {
+  text-decoration: underline;
+}
+
+.wxm-muted {
+  color: var(--vp-c-text-3);
+}
+
+/* Rewards Live & Claims Callout */
+.wxm-rewards-live {
+  margin: 1.5rem 0;
+}
+
+.wxm-claims-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(65, 209, 255, 0.3);
+  background: linear-gradient(120deg, rgba(65, 209, 255, 0.08), rgba(100, 108, 255, 0.08));
+}
+
+.wxm-claims-balances {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.wxm-claims-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.wxm-claims-label {
+  font-size: 0.76rem;
+  color: var(--vp-c-text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wxm-claims-val {
+  font-size: 1.15rem;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.wxm-claims-divider {
+  width: 1px;
+  height: 2rem;
+  background: var(--vp-c-divider);
+}
+
+@media (max-width: 600px) {
+  .wxm-claims-divider {
+    display: none;
+  }
+}
+
+.wxm-claims-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.wxm-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.wxm-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.wxm-btn-brand {
+  background: var(--vp-c-brand-3);
+  color: #ffffff !important;
+}
+
+.wxm-btn-alt {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-1) !important;
+}
+
