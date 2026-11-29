@@ -14,12 +14,12 @@ Token info is also available on [CoinMarketCap](https://coinmarketcap.com/curren
 ::: tip Bridges for the $WXM token
 - [Ethereum <> Arbitrum](https://portal.arbitrum.io/bridge?amount=1000&token=0xde654f497a563dd7a121c176a125dd2f11f13a83)
 - [Ethereum <> Solana](https://bridge-solana.weatherxm.network)
-- [Arbitrum <> Base](https://portalbridge.com/legacy-tools/#/transfer)
+- [Arbitrum <> Base](https://portalbridge.com/)
 :::
 
 ## Purpose and Utility
 
-In order to enable the weather data ecosystem, WeatherXM Network has issues an ERC20 token called $WXM. 
+In order to enable the weather data ecosystem, WeatherXM Network has issued an ERC20 token called `$WXM`. 
 
 - $WXM is the [governance](governance) token used to govern the WeatherXM Network. $WXM grants its holders
 voting rights. 
@@ -43,7 +43,7 @@ the people that have supported the Network development as well as people who con
 | Allocation    | Usage 		|  Details |
 | -------------: | :----------- | :---- |
 | 52m   | Station rewards 	| 14,246 tokens will be distributed to station owners every day for providing data to the Network.|
-| 3m    | Beta testers|   3m tokens [will be distributed](/docs/station-rewards.html#beta-rewards) to station owners that participated in the Network during its beta phase. |
+| 3m    | Beta testers|   3m tokens (adjusted to ≈3.2m) [were distributed](/docs/station-rewards.html#historical-beta-rewards-completed-july-2025) to station owners that participated in the Network during its beta phase. |
 | 10m 	| Treasury    		| 10m tokens are reserved in the Association's treasury. They will be used to support the WeatherXM ecosystem development.|
 | 5m 	| Market&nbsp;supply 	| 5m tokens will be provided to token exchanges as a way to allow other interested parties to join the WeatherXM ecosystem governance and/or license data |
 | 30m 	| Initial&nbsp;supporters | 30m tokens will be allocated to initial supporters of the project |

@@ -32,7 +32,7 @@ The GA has to announce the results of the approval or rejection in no more than 
 
 ## Phase 3: Onchain vote
 
-The GA submits the proposal for on-chain voting at snapshot.org/#/weatherxm.eth
+The GA submits the proposal for on-chain voting at [snapshot.box/#/s:weatherxm.eth](https://snapshot.box/#/s:weatherxm.eth).
 
 The submission must include the full text of the proposal and a link to the GitHub discussion where the proposal was originally presented.
 
@@ -49,3 +49,12 @@ Token holders can vote YES/NO/ABSTAIN. Abstain counts towards the quorum.
 ## What happens when a signaling proposal passes?
 
 Technically, nothing happens on-chain. No code executes, and this “unenforceable” property of text proposals is one of the biggest criticisms of the format. Regardless of whether the results of a signaling proposal are enforced by code, the General Assembly has committed to honor all proposals that pass and proceed with their implementation.
+
+## Governance Proposal Registry (WIPs)
+
+| Proposal | Title | Date | Status | Links |
+|:-|:-|:-|:-|:-|
+| **WIP-001** | GPS Penalty Adjustment | April 2025 | Passed | — |
+| **WIP-002** | Boost Rewards for Targeted Rollouts (TROv2) | 2025 | Passed | — |
+| **WIP-003** | GrantsXM – Grants & Incubation Program | September 2025 | Passed | — |
+| **WIP-004** | QoD Weighting with Linear SPV Multiplier | February 2026 | Passed | [Snapshot](https://snapshot.box/#/s:weatherxm.eth/proposal/0x12f2a954126c1ce10816843162354539dd684f5e902ea463aa0b05bc221e566d) · [GitHub Discussion](https://github.com/orgs/weatherxm-network/discussions/52) |

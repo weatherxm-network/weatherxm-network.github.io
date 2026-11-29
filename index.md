@@ -8,7 +8,7 @@ hero:
     src: /logo.svg
     alt: WeatherXM Network
   text: "The global, decentralized, weather network"
-  tagline: Welcome to Weather 3.0
+  tagline: Open, verifiable weather data powered by a global network of community-operated stations
   actions:
     - theme: brand
       text: Get your station!
@@ -38,37 +38,4 @@ features:
     link: /docs/governance
 ---
 
-<div style="margin-top: 1rem">
-  <h2>
-    WeatherXM Network Buyback program
-  </h2>
-  <div style="display: flex; gap: 1.25rem;">
-    <div style="flex: 1;">
-      <iframe
-        src="https://dune.com/embeds/5029917/8313726?darkMode=true"
-        style="border: none"
-        height="300"
-        width="100%"
-      />
-    </div>
-    <div style="flex: 1;">
-      <iframe
-        src="https://dune.com/embeds/5027619/8310176?darkMode=true"
-        style="border: none"
-        height="300"
-        width="100%"
-      />
-    </div>
-    <div style="flex: 1;">
-      <iframe
-        src="https://dune.com/embeds/5027622/8310180?darkMode=true"
-        style="border: none"
-        height="300"
-        width="100%"
-      />
-    </div>
-  </div>
-  <div style="margin-top: 1rem">
-    <span>View detailed $WXM token analytics on <a href="https://dune.com/weatherxm/network-stats" target="_blank">Dune Analytics</a>.</span>
-  </div>
-</div>
+<OnChainDashboard />

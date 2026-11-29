@@ -1,6 +1,6 @@
 # Hardware manufacturers and hardware diversity
 
-Our vision is an open Network where stations from mutiple manufatcturers participate.
+Our vision is an open Network where stations from multiple manufacturers participate.
 
 ## Specifications
 
@@ -18,12 +18,12 @@ In this direction, the Association:
 
 ## Onboarding fees
 
-Manufacturers must pay an onboarding fee of $100 to the Association for every station (device) manufatctured.
+Manufacturers must pay an onboarding fee of $100 to the Association for every station (device) manufactured.
 
-The Association makes periodic announcements about the fees collected on [our blog](https://paragraph.xyz/@weatherxm/3):
+The Association makes periodic announcements about the fees collected on [our blog](https://paragraph.com/@weatherxm):
 
-- 2024-06-16: [$350,000 worth of onboarding fees collected in Q3 2024](https://paragraph.xyz/@weatherxm/350,000-worth-of-onboarding-fees-collected-in-q3-2024)
-- 2024-06-06: [$300,000 worth of onboarding fees collected](https://paragraph.xyz/@weatherxm/300k-onboarding-fees)
+- 2024-06-16: [$350,000 worth of onboarding fees collected in Q3 2024](https://paragraph.com/@weatherxm/350,000-worth-of-onboarding-fees-collected-in-q3-2024)
+- 2024-06-06: [$300,000 worth of onboarding fees collected](https://paragraph.com/@weatherxm/300k-onboarding-fees)
 
 ::: info Pre-association weather stations
 As of the end of 2023, there were 7,795 weather stations participating in the WeatherXM Network.
