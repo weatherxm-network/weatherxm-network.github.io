@@ -5,7 +5,6 @@ import {
   formatCompactWxm,
   formatInt,
   formatUsd,
-  formatUsdc,
   formatUtcTimestamp,
   formatWxm,
   getArbitrumBlock,
@@ -17,48 +16,144 @@ import {
 const { stats, loading, error } = useOnChainStats()
 
 const dailyChartEl = ref<HTMLElement | null>(null)
-const allocationChartEl = ref<HTMLElement | null>(null)
 
 let dailyChart: ECharts | null = null
-let allocationChart: ECharts | null = null
 let echartsModule: typeof import('echarts') | null = null
 const isMounted = ref(false)
 
 const arbitrumBlock = computed(() => getArbitrumBlock(stats.value))
 const ethereumBlock = computed(() => getEthereumBlock(stats.value))
 const updatedTimestamp = computed(() => stats.value?.generatedAt ?? stats.value?.updatedAt)
-const treasuryTotalWxm = computed(() => {
-  const wallets = stats.value?.wallets ?? []
-  return wallets
-    .filter((w) => w.name.toLowerCase().includes('treasury'))
-    .reduce((sum, w) => sum + Number(w.balanceWxm ?? w.wxmBalance ?? 0), 0)
+
+/* ------------------------------------------------------------------ */
+/* Tokenomics constants (fixed by the token design, not live balances) */
+/* ------------------------------------------------------------------ */
+const MAX_SUPPLY = 100_000_000
+const REWARDS_ALLOCATION = 55_000_000 // 52M station rewards + 3M beta
+const SUPPORTERS_ALLOCATION = 30_000_000
+const TREASURY_ALLOCATION = 10_000_000
+const MARKET_ALLOCATION = 5_000_000
+
+const TOKEN_LAUNCH = Date.UTC(2024, 4, 30) // 30 May 2024
+const REWARDS_END = Date.UTC(2034, 4, 30) // 10-year station rewards runway
+const SUPPORTERS_CLIFF = Date.UTC(2025, 4, 30)
+const SUPPORTERS_END = Date.UTC(2028, 4, 30)
+const TREASURY_END = Date.UTC(2029, 4, 30)
+const MS_PER_YEAR = 365.25 * 24 * 3600 * 1000
+
+const COLORS = {
+  rewards: '#646cff',
+  supporters: '#94a3b8',
+  treasury: '#a855f7',
+  market: '#f59e0b',
+  claimed: '#22c55e',
+  pool: '#22d3ee',
+  reserve: '#4f46e5',
+  unlocked: '#cbd5e1',
+  locked: '#334155',
+  treasuryUnlocked: '#c084fc',
+  treasuryLocked: '#3b2a55',
+  deployed: '#fbbf24',
+  held: '#78350f'
+}
+
+const sumWallets = (pred: (name: string) => boolean) =>
+  (stats.value?.wallets ?? [])
+    .filter((w) => pred(w.name.toLowerCase()))
+    .reduce((s, w) => s + Number(w.balanceWxm ?? w.wxmBalance ?? 0), 0)
+
+const treasuryTotalWxm = computed(() => sumWallets((n) => n.includes('treasury')))
+const assocHeldWxm = computed(() =>
+  sumWallets((n) => n.includes('treasury') || n.includes('revenue') || n.includes('operational'))
+)
+const bootstrapHeldWxm = computed(() => sumWallets((n) => n.includes('bootstrap')))
+
+/* "Now" is the snapshot time of stats.json -> identical on SSR and client */
+const nowMs = computed(() => {
+  const ts = updatedTimestamp.value
+  const t = ts ? new Date(ts).getTime() : NaN
+  return Number.isNaN(t) ? TOKEN_LAUNCH : t
 })
-const assocHeldWxm = computed(() => {
-  const wallets = stats.value?.wallets ?? []
-  return wallets
-    .filter((w) => {
-      const n = w.name.toLowerCase()
-      return n.includes('treasury') || n.includes('revenue') || n.includes('operational')
-    })
-    .reduce((sum, w) => sum + Number(w.balanceWxm ?? w.wxmBalance ?? 0), 0)
+const nowLabel = computed(() =>
+  new Date(nowMs.value).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+)
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+const linearProgress = (start: number, end: number) => clamp01((nowMs.value - start) / (end - start))
+
+const yearsSinceLaunch = computed(() => Math.max(0, (nowMs.value - TOKEN_LAUNCH) / MS_PER_YEAR))
+const runwayProgress = computed(() => linearProgress(TOKEN_LAUNCH, REWARDS_END))
+const runwayYearLabel = computed(() => (Math.floor(yearsSinceLaunch.value * 2) / 2).toFixed(1))
+
+/* Bucket 1 — Station & Beta Rewards (live) */
+const rewardsBucket = computed(() => {
+  const r = stats.value?.rewards
+  const pool = Math.max(0, Number(r?.poolBalanceWxm ?? 0))
+  const reserve = Math.max(0, Number(r?.vaultBalanceWxm ?? 0) + Number(r?.multisigBalanceWxm ?? 0))
+  const undistributed = Number(r?.totalUndistributedWxm ?? pool + reserve)
+  const claimed = Math.max(0, REWARDS_ALLOCATION - undistributed)
+  const history = r?.dailyHistory30d ?? []
+  const avgDaily = history.length
+    ? history.reduce((s, d) => s + getDailyRewardValue(d), 0) / history.length
+    : Number(r?.lastRunWxm ?? 0)
+  return { claimed, pool, reserve, avgDaily }
 })
-const bootstrapHeldWxm = computed(() => {
-  const wallets = stats.value?.wallets ?? []
-  return wallets
-    .filter((w) => w.name.toLowerCase().includes('bootstrap'))
-    .reduce((sum, w) => sum + Number(w.balanceWxm ?? w.wxmBalance ?? 0), 0)
+
+/* Bucket 2 — Initial Supporters (schedule: 4y linear, 1y cliff) */
+const supportersUnlocked = computed(() =>
+  nowMs.value < SUPPORTERS_CLIFF ? 0 : SUPPORTERS_ALLOCATION * linearProgress(TOKEN_LAUNCH, SUPPORTERS_END)
+)
+const supportersPhase = computed(() =>
+  nowMs.value < SUPPORTERS_CLIFF ? 'In 1-year cliff' : nowMs.value < SUPPORTERS_END ? 'Linear unlock' : 'Fully unlocked'
+)
+
+/* Bucket 3 — Association Treasury (schedule: 5y linear) */
+const treasuryUnlocked = computed(() => TREASURY_ALLOCATION * linearProgress(TOKEN_LAUNCH, TREASURY_END))
+
+/* Bucket 4 — Market Supply (live) */
+const marketHeld = computed(() => Math.min(MARKET_ALLOCATION, bootstrapHeldWxm.value))
+const marketDeployed = computed(() => Math.max(0, MARKET_ALLOCATION - marketHeld.value))
+
+const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`
+const pctLabel = (v: number, total: number) => `${Math.round((v / total) * 100)}%`
+
+const allocationStrip = [
+  { key: 'rewards', label: 'Station & Beta Rewards', amount: REWARDS_ALLOCATION, color: COLORS.rewards },
+  { key: 'supporters', label: 'Initial Supporters', amount: SUPPORTERS_ALLOCATION, color: COLORS.supporters },
+  { key: 'treasury', label: 'Association Treasury', amount: TREASURY_ALLOCATION, color: COLORS.treasury },
+  { key: 'market', label: 'Market Supply', amount: MARKET_ALLOCATION, color: COLORS.market }
+]
+
+type MilestoneStatus = 'done' | 'now' | 'next'
+const milestones = computed(() => {
+  const now = nowMs.value
+  const list: { date: number; label: string; title: string; note: string }[] = [
+    { date: TOKEN_LAUNCH, label: 'May 2024', title: 'Token Launch', note: 'Daily station rewards start on Arbitrum' },
+    { date: SUPPORTERS_CLIFF, label: 'May 2025', title: 'Supporter Cliff Ends', note: 'Linear unlock begins' },
+    { date: Date.UTC(2025, 6, 31), label: 'Jul 2025', title: 'Beta Rewards Completed', note: '≈3.2M WXM paid to beta owners' },
+    { date: Date.UTC(2026, 1, 1), label: 'Feb 2026', title: 'WIP-004 SPV Live', note: 'Governance & revenue structure' },
+    { date: SUPPORTERS_END, label: 'May 2028', title: 'Supporters Fully Vested', note: '30M schedule complete' },
+    { date: TREASURY_END, label: 'May 2029', title: 'Treasury Fully Unlocked', note: '10M schedule complete' },
+    { date: REWARDS_END, label: '2034', title: 'Rewards Runway Complete', note: '10 years of station rewards' }
+  ]
+  const span = REWARDS_END - TOKEN_LAUNCH
+  return list.map((m) => ({
+    ...m,
+    pos: `${(clamp01((m.date - TOKEN_LAUNCH) / span) * 100).toFixed(2)}%`,
+    status: (m.date <= now ? 'done' : 'next') as MilestoneStatus
+  }))
 })
+const doneMilestones = computed(() => milestones.value.filter((m) => m.status === 'done'))
+const nextMilestones = computed(() => milestones.value.filter((m) => m.status === 'next'))
 
 const avgQodFormatted = computed(() => {
   const val = stats.value?.network?.avgQod
   if (val === undefined || val === null) return '—'
-  const pct = val <= 1 ? val * 100 : val
-  return pct.toFixed(1)
+  const p = val <= 1 ? val * 100 : val
+  return p.toFixed(1)
 })
 
 const handleResize = () => {
   dailyChart?.resize()
-  allocationChart?.resize()
 }
 
 async function renderCharts() {
@@ -127,140 +222,6 @@ async function renderCharts() {
       ]
     })
   }
-
-  if (allocationChartEl.value) {
-    if (!allocationChart) {
-      allocationChart = echartsModule.init(allocationChartEl.value, undefined, { renderer: 'canvas' })
-    }
-    const rewards = data.rewards
-    const wallets = data.wallets ?? []
-    const sumWallets = (pred: (name: string) => boolean) =>
-      wallets
-        .filter((w) => pred(w.name.toLowerCase()))
-        .reduce((s, w) => s + Number(w.balanceWxm ?? w.wxmBalance ?? 0), 0)
-
-    const MAX_SUPPLY = 100_000_000
-    const REWARDS_GENESIS = 55_000_000
-
-    const vaultWxm = Math.max(0, Number(rewards.vaultBalanceWxm ?? 0))
-    const poolWxm = Math.max(0, Number(rewards.poolBalanceWxm ?? 0))
-    const multisigWxm = Math.max(0, Number(rewards.multisigBalanceWxm ?? 0))
-    const claimedRewardsWxm = Math.max(0, REWARDS_GENESIS - (vaultWxm + poolWxm + multisigWxm))
-
-    const assocTreasuryOpsWxm = sumWallets(
-      (n) => n.includes('treasury') || n.includes('revenue') || n.includes('operational')
-    )
-    const marketBootstrapWxm = sumWallets((n) => n.includes('bootstrap'))
-    const buybackWxm = Math.max(0, Number(data.buyback?.activeWalletBalanceWxm ?? 0))
-
-    const accountedWxm =
-      vaultWxm +
-      poolWxm +
-      multisigWxm +
-      claimedRewardsWxm +
-      assocTreasuryOpsWxm +
-      marketBootstrapWxm +
-      buybackWxm
-    const circulatingSupportersWxm = Math.max(0, MAX_SUPPLY - accountedWxm)
-
-    const outerTokenomicsData = [
-      { value: 52_000_000, name: 'Station Rewards (52%)', itemStyle: { color: '#646cff' } },
-      { value: 3_000_000, name: 'Beta Testers (3%)', itemStyle: { color: '#38bdf8' } },
-      { value: 10_000_000, name: 'Association Treasury (10%)', itemStyle: { color: '#a855f7' } },
-      { value: 5_000_000, name: 'Market Supply (5%)', itemStyle: { color: '#f59e0b' } },
-      { value: 30_000_000, name: 'Initial Supporters (30%)', itemStyle: { color: '#475569' } }
-    ]
-
-    const innerLiveData = [
-      { value: vaultWxm, name: 'Rewards Vault (Undistributed)', itemStyle: { color: '#4f46e5' } },
-      { value: poolWxm, name: 'Rewards Pool (Claimable)', itemStyle: { color: '#22d3ee' } },
-      { value: multisigWxm, name: 'Rewards Multisig', itemStyle: { color: '#818cf8' } },
-      { value: claimedRewardsWxm, name: 'Claimed Station Rewards', itemStyle: { color: '#22c55e' } },
-      { value: assocTreasuryOpsWxm, name: 'Treasury, Revenue & Ops Held', itemStyle: { color: '#c084fc' } },
-      { value: marketBootstrapWxm, name: 'Market Bootstrap Held', itemStyle: { color: '#fbbf24' } },
-      { value: circulatingSupportersWxm, name: 'Circulating & Initial Supporters', itemStyle: { color: '#94a3b8' } }
-    ]
-
-    allocationChart.setOption({
-      backgroundColor: 'transparent',
-      tooltip: {
-        trigger: 'item',
-        backgroundColor: 'rgba(18, 20, 28, 0.96)',
-        borderColor: 'rgba(100, 108, 255, 0.4)',
-        textStyle: { color: '#f1f5f9', fontSize: 12 },
-        formatter: (params: unknown) => {
-          const p = params as { seriesName: string; name: string; value: number; percent: number }
-          return `<div style="font-size:11px;color:#94a3b8;margin-bottom:2px">${p.seriesName}</div><div style="font-weight:600;margin-bottom:2px">${p.name}</div><div>${formatWxm(p.value, 0)} WXM (${p.percent}%)</div>`
-        }
-      },
-      graphic: [
-        {
-          type: 'text',
-          left: 'center',
-          top: '44%',
-          style: {
-            text: '100M',
-            fill: '#f8fafc',
-            fontSize: 18,
-            fontWeight: 700,
-            textAlign: 'center'
-          }
-        },
-        {
-          type: 'text',
-          left: 'center',
-          top: '53%',
-          style: {
-            text: '$WXM Supply',
-            fill: '#94a3b8',
-            fontSize: 11,
-            fontWeight: 500,
-            textAlign: 'center'
-          }
-        }
-      ],
-      series: [
-        {
-          name: 'Inner · Live On-Chain State',
-          type: 'pie',
-          radius: ['36%', '56%'],
-          center: ['50%', '50%'],
-          startAngle: 90,
-          avoidLabelOverlap: true,
-          itemStyle: {
-            borderRadius: 4,
-            borderColor: '#16161a',
-            borderWidth: 2
-          },
-          label: { show: false },
-          emphasis: {
-            scale: true,
-            scaleSize: 4
-          },
-          data: innerLiveData
-        },
-        {
-          name: 'Outer · Tokenomics Theory',
-          type: 'pie',
-          radius: ['64%', '84%'],
-          center: ['50%', '50%'],
-          startAngle: 90,
-          avoidLabelOverlap: true,
-          itemStyle: {
-            borderRadius: 5,
-            borderColor: '#16161a',
-            borderWidth: 2
-          },
-          label: { show: false },
-          emphasis: {
-            scale: true,
-            scaleSize: 4
-          },
-          data: outerTokenomicsData
-        }
-      ]
-    })
-  }
 }
 
 onMounted(async () => {
@@ -282,9 +243,7 @@ onBeforeUnmount(() => {
     window.removeEventListener('resize', handleResize)
   }
   dailyChart?.dispose()
-  allocationChart?.dispose()
   dailyChart = null
-  allocationChart = null
 })
 </script>
 
@@ -345,43 +304,194 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="wxm-charts-grid">
-        <div class="wxm-chart-panel">
-          <div class="wxm-chart-title">30-Day Daily Station Rewards (WXM)</div>
-          <div ref="dailyChartEl" class="wxm-chart-canvas"></div>
+      <!-- ============================================================ -->
+      <!-- Where the 100M $WXM go & where we are today                  -->
+      <!-- ============================================================ -->
+      <div class="wxm-tokenomics">
+        <div class="wxm-tk-head">
+          <div>
+            <div class="wxm-tk-eyebrow">$WXM Tokenomics &middot; Live</div>
+            <h3 class="wxm-tk-title">Where the 100M $WXM Go &amp; Where We Are Today</h3>
+          </div>
+          <div class="wxm-tk-phase-pill">
+            <span class="wxm-tk-dot"></span>
+            Year {{ runwayYearLabel }} of 10 &middot; {{ nowLabel }}
+          </div>
         </div>
 
-        <div class="wxm-chart-panel">
-          <div class="wxm-chart-title">$WXM Tokenomics (Outer) vs. Live On-Chain State (Inner)</div>
-          <div class="wxm-chart-subtitle">
-            Outer ring: 100M genesis allocation &middot; Inner ring: live Arbitrum &amp; Ethereum balances
+        <!-- 1. The split -->
+        <div class="wxm-tk-step-label"><span>1</span> The fixed split &middot; {{ formatWxm(MAX_SUPPLY) }} WXM, no new minting</div>
+        <div class="wxm-alloc-strip" role="img" aria-label="100M WXM allocation: 55% station and beta rewards, 30% initial supporters, 10% association treasury, 5% market supply">
+          <div
+            v-for="seg in allocationStrip"
+            :key="seg.key"
+            class="wxm-alloc-seg"
+            :class="`wxm-alloc-${seg.key}`"
+            :style="{ width: pct(seg.amount, MAX_SUPPLY), background: seg.color }"
+          >
+            <span class="wxm-alloc-pct">{{ pctLabel(seg.amount, MAX_SUPPLY) }}</span>
           </div>
-          <div ref="allocationChartEl" class="wxm-chart-canvas wxm-donut-canvas"></div>
-          <div class="wxm-dual-legend">
-            <div class="wxm-legend-group">
-              <div class="wxm-legend-heading">Outer Ring &middot; Tokenomics (100M)</div>
-              <div class="wxm-legend-items">
-                <span class="wxm-legend-item"><i style="background:#646cff"></i>Station Rewards <strong>52M</strong></span>
-                <span class="wxm-legend-item"><i style="background:#38bdf8"></i>Beta <strong>3M</strong></span>
-                <span class="wxm-legend-item"><i style="background:#a855f7"></i>Treasury <strong>10M</strong></span>
-                <span class="wxm-legend-item"><i style="background:#f59e0b"></i>Market <strong>5M</strong></span>
-                <span class="wxm-legend-item"><i style="background:#475569"></i>Supporters <strong>30M</strong></span>
-              </div>
+        </div>
+        <div class="wxm-alloc-legend">
+          <div v-for="seg in allocationStrip" :key="seg.key" class="wxm-alloc-legend-item">
+            <i :style="{ background: seg.color }"></i>
+            <strong>{{ formatCompactWxm(seg.amount).replace('.00', '') }}</strong>
+            <span>{{ seg.label }}</span>
+          </div>
+        </div>
+
+        <!-- 2. Where we are -->
+        <div class="wxm-tk-step-label"><span>2</span> Where we are &middot; 10-year station rewards runway, May 2024 → 2034</div>
+        <div class="wxm-timeline">
+          <div class="wxm-timeline-track">
+            <div class="wxm-timeline-fill" :style="{ width: `${(runwayProgress * 100).toFixed(2)}%` }"></div>
+            <span
+              v-for="m in milestones"
+              :key="m.title"
+              class="wxm-timeline-tick"
+              :class="`is-${m.status}`"
+              :style="{ left: m.pos }"
+              :title="`${m.label} · ${m.title}`"
+            ></span>
+            <div class="wxm-timeline-now" :style="{ left: `${(runwayProgress * 100).toFixed(2)}%` }">
+              <span class="wxm-timeline-now-flag">Today &middot; {{ nowLabel }}</span>
             </div>
-            <div class="wxm-legend-group">
-              <div class="wxm-legend-heading">Inner Ring &middot; Live On-Chain State</div>
-              <div class="wxm-legend-items">
-                <span class="wxm-legend-item"><i style="background:#4f46e5"></i>Vault <strong>{{ formatCompactWxm(stats.rewards.vaultBalanceWxm) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#22d3ee"></i>Pool <strong>{{ formatCompactWxm(stats.rewards.poolBalanceWxm) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#818cf8"></i>Multisig <strong>{{ formatCompactWxm(stats.rewards.multisigBalanceWxm) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#22c55e"></i>Claimed <strong>{{ formatCompactWxm(Math.max(0, 55000000 - stats.rewards.totalUndistributedWxm)) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#c084fc"></i>Treasury &amp; Ops <strong>{{ formatCompactWxm(assocHeldWxm) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#fbbf24"></i>Bootstrap <strong>{{ formatCompactWxm(bootstrapHeldWxm) }}</strong></span>
-                <span class="wxm-legend-item"><i style="background:#94a3b8"></i>Circulating / Supporters</span>
-              </div>
+          </div>
+          <div class="wxm-timeline-ends">
+            <span>May 2024 &middot; Launch</span>
+            <span>{{ Math.round(runwayProgress * 100) }}% of runway elapsed</span>
+            <span>2034 &middot; Runway end</span>
+          </div>
+        </div>
+        <div class="wxm-milestones">
+          <div class="wxm-milestone-col">
+            <div class="wxm-milestone-head is-done">Completed</div>
+            <div v-for="m in doneMilestones" :key="m.title" class="wxm-milestone is-done">
+              <span class="wxm-milestone-date">{{ m.label }}</span>
+              <span class="wxm-milestone-title">{{ m.title }}</span>
+              <span class="wxm-milestone-note">{{ m.note }}</span>
+            </div>
+          </div>
+          <div class="wxm-milestone-col wxm-milestone-now-col">
+            <div class="wxm-milestone-head is-now">Now &middot; {{ nowLabel }}</div>
+            <div class="wxm-milestone is-now">
+              <span class="wxm-milestone-title">Daily rewards live &middot; Year {{ runwayYearLabel }} of 10</span>
+              <span class="wxm-milestone-note">≈{{ formatWxm(rewardsBucket.avgDaily, 0) }} WXM/day to {{ formatInt(stats.network.activeStations) }} active stations</span>
+            </div>
+            <div class="wxm-milestone is-now">
+              <span class="wxm-milestone-title">Supporters: {{ supportersPhase.toLowerCase() }}</span>
+              <span class="wxm-milestone-note">{{ pctLabel(supportersUnlocked, SUPPORTERS_ALLOCATION) }} of 30M unlocked by schedule</span>
+            </div>
+            <div class="wxm-milestone is-now">
+              <span class="wxm-milestone-title">Treasury: linear unlock</span>
+              <span class="wxm-milestone-note">{{ pctLabel(treasuryUnlocked, TREASURY_ALLOCATION) }} of 10M unlocked by schedule</span>
+            </div>
+          </div>
+          <div class="wxm-milestone-col">
+            <div class="wxm-milestone-head is-next">Ahead</div>
+            <div v-for="m in nextMilestones" :key="m.title" class="wxm-milestone is-next">
+              <span class="wxm-milestone-date">{{ m.label }}</span>
+              <span class="wxm-milestone-title">{{ m.title }}</span>
+              <span class="wxm-milestone-note">{{ m.note }}</span>
             </div>
           </div>
         </div>
+
+        <!-- 3. Bucket by bucket -->
+        <div class="wxm-tk-step-label"><span>3</span> Bucket by bucket &middot; original allocation vs. live status</div>
+        <div class="wxm-bucket-grid">
+          <!-- Rewards -->
+          <div class="wxm-bucket" :style="{ '--wxm-bucket-accent': COLORS.rewards }">
+            <div class="wxm-bucket-head">
+              <div class="wxm-bucket-name">Station &amp; Beta Rewards</div>
+              <div class="wxm-bucket-alloc">55M &middot; 55%</div>
+            </div>
+            <div class="wxm-bucket-rule">52M station rewards + 3M beta &middot; paid daily to station owners through 2034</div>
+            <div class="wxm-bucket-bar">
+              <div :style="{ width: pct(rewardsBucket.claimed, REWARDS_ALLOCATION), background: COLORS.claimed }"></div>
+              <div :style="{ width: pct(rewardsBucket.pool, REWARDS_ALLOCATION), background: COLORS.pool }"></div>
+              <div :style="{ width: pct(rewardsBucket.reserve, REWARDS_ALLOCATION), background: COLORS.reserve }"></div>
+            </div>
+            <div class="wxm-bucket-rows">
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.claimed }"></i><span>Claimed by station owners</span><strong>{{ formatCompactWxm(rewardsBucket.claimed) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.pool }"></i><span>Earned, claimable in Rewards Pool</span><strong>{{ formatCompactWxm(rewardsBucket.pool) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.reserve }"></i><span>Reserve for future daily rewards</span><strong>{{ formatCompactWxm(rewardsBucket.reserve) }}</strong></div>
+            </div>
+            <div class="wxm-bucket-status">
+              <span class="wxm-status-badge is-live">Live</span>
+              {{ pctLabel(rewardsBucket.reserve, REWARDS_ALLOCATION) }} still in reserve (Vault + Multisig) to fund rewards through 2034
+            </div>
+          </div>
+
+          <!-- Supporters -->
+          <div class="wxm-bucket" :style="{ '--wxm-bucket-accent': COLORS.supporters }">
+            <div class="wxm-bucket-head">
+              <div class="wxm-bucket-name">Initial Supporters</div>
+              <div class="wxm-bucket-alloc">30M &middot; 30%</div>
+            </div>
+            <div class="wxm-bucket-rule">4-year linear vesting, 1-year cliff &middot; May 2024 → May 2028</div>
+            <div class="wxm-bucket-bar">
+              <div :style="{ width: pct(supportersUnlocked, SUPPORTERS_ALLOCATION), background: COLORS.unlocked }"></div>
+              <div :style="{ width: pct(SUPPORTERS_ALLOCATION - supportersUnlocked, SUPPORTERS_ALLOCATION), background: COLORS.locked }"></div>
+            </div>
+            <div class="wxm-bucket-rows">
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.unlocked }"></i><span>Unlocked to date</span><strong>{{ formatCompactWxm(supportersUnlocked) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.locked }"></i><span>Still locked</span><strong>{{ formatCompactWxm(SUPPORTERS_ALLOCATION - supportersUnlocked) }}</strong></div>
+            </div>
+            <div class="wxm-bucket-status">
+              <span class="wxm-status-badge is-schedule">{{ supportersPhase }}</span>
+              Cliff passed May 2025 &middot; fully vested May 2028
+            </div>
+          </div>
+
+          <!-- Treasury -->
+          <div class="wxm-bucket" :style="{ '--wxm-bucket-accent': COLORS.treasury }">
+            <div class="wxm-bucket-head">
+              <div class="wxm-bucket-name">Association Treasury</div>
+              <div class="wxm-bucket-alloc">10M &middot; 10%</div>
+            </div>
+            <div class="wxm-bucket-rule">5-year linear unlock &middot; May 2024 → May 2029 &middot; ecosystem development</div>
+            <div class="wxm-bucket-bar">
+              <div :style="{ width: pct(treasuryUnlocked, TREASURY_ALLOCATION), background: COLORS.treasuryUnlocked }"></div>
+              <div :style="{ width: pct(TREASURY_ALLOCATION - treasuryUnlocked, TREASURY_ALLOCATION), background: COLORS.treasuryLocked }"></div>
+            </div>
+            <div class="wxm-bucket-rows">
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryUnlocked }"></i><span>Unlocked to date</span><strong>{{ formatCompactWxm(treasuryUnlocked) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryLocked }"></i><span>Still locked</span><strong>{{ formatCompactWxm(TREASURY_ALLOCATION - treasuryUnlocked) }}</strong></div>
+              <div class="wxm-bucket-row is-highlight"><i :style="{ background: COLORS.treasury }"></i><span>Held on-chain in Association Safes</span><strong>{{ formatCompactWxm(assocHeldWxm) }}</strong></div>
+            </div>
+            <div class="wxm-bucket-status">
+              <span class="wxm-status-badge is-live">Live</span>
+              Treasury, Revenue &amp; Ops Safes on Ethereum + Arbitrum
+            </div>
+          </div>
+
+          <!-- Market -->
+          <div class="wxm-bucket" :style="{ '--wxm-bucket-accent': COLORS.market }">
+            <div class="wxm-bucket-head">
+              <div class="wxm-bucket-name">Market Supply &amp; Liquidity</div>
+              <div class="wxm-bucket-alloc">5M &middot; 5%</div>
+            </div>
+            <div class="wxm-bucket-rule">Exchange listings &amp; liquidity so anyone can access $WXM</div>
+            <div class="wxm-bucket-bar">
+              <div :style="{ width: pct(marketDeployed, MARKET_ALLOCATION), background: COLORS.deployed }"></div>
+              <div :style="{ width: pct(marketHeld, MARKET_ALLOCATION), background: COLORS.held }"></div>
+            </div>
+            <div class="wxm-bucket-rows">
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.deployed }"></i><span>Deployed to markets &amp; liquidity</span><strong>{{ formatCompactWxm(marketDeployed) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.held }"></i><span>Held in Bootstrap wallets</span><strong>{{ formatCompactWxm(marketHeld) }}</strong></div>
+            </div>
+            <div class="wxm-bucket-status">
+              <span class="wxm-status-badge is-live">Live</span>
+              {{ pctLabel(marketDeployed, MARKET_ALLOCATION) }} deployed &middot; remainder held on Arbitrum + Ethereum
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wxm-chart-panel wxm-chart-panel-single">
+        <div class="wxm-chart-title">30-Day Daily Station Rewards (WXM)</div>
+        <div ref="dailyChartEl" class="wxm-chart-canvas wxm-daily-canvas"></div>
       </div>
 
       <div class="wxm-provenance-bar">
