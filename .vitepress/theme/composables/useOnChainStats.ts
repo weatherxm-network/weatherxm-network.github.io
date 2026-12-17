@@ -81,26 +81,41 @@ export interface OnChainStats {
 let cachedStats: OnChainStats | null = null
 let inflightPromise: Promise<OnChainStats> | null = null
 
+const LIVE_STATS_URLS = [
+  'https://raw.githubusercontent.com/weatherxm-network/weatherxm-network.github.io/stats-data/stats.json',
+  '/data/stats.json'
+]
+
 async function fetchStats(): Promise<OnChainStats> {
   if (cachedStats) {
     return cachedStats
   }
   if (!inflightPromise) {
-    inflightPromise = fetch('/data/stats.json', {
-      headers: { Accept: 'application/json' }
-    })
-      .then(async (res) => {
-        if (!res.ok) {
-          throw new Error(`Failed to load /data/stats.json (${res.status})`)
+    inflightPromise = (async () => {
+      let lastErr: unknown = null
+      for (const url of LIVE_STATS_URLS) {
+        try {
+          const res = await fetch(url, {
+            headers: { Accept: 'application/json' }
+          })
+          if (!res.ok) {
+            throw new Error(`Failed to load ${url} (${res.status})`)
+          }
+          const data = (await res.json()) as OnChainStats
+          if (!data || !data.rewards || !data.network) {
+            throw new Error(`Invalid stats payload from ${url}`)
+          }
+          cachedStats = data
+          return data
+        } catch (err) {
+          lastErr = err
         }
-        const data = (await res.json()) as OnChainStats
-        cachedStats = data
-        return data
-      })
-      .catch((err) => {
-        inflightPromise = null
-        throw err
-      })
+      }
+      throw lastErr instanceof Error ? lastErr : new Error('Unable to load on-chain stats')
+    })().catch((err) => {
+      inflightPromise = null
+      throw err
+    })
   }
   return inflightPromise
 }
