@@ -17,7 +17,7 @@ See [Station Rewards](/docs/station-rewards.html) for details.
 The amount of **total undistributed station rewards** is the sum of `$WXM` balances across three Arbitrum addresses:
 
 - **Rewards Vault**: [`arb:0x93F1A412050BaB0C317844361E4cC801ED5aca72`](https://arbiscan.io/address/0x93F1A412050BaB0C317844361E4cC801ED5aca72)  
-  The primary smart contract reserve holding the majority of undistributed station rewards (≈39.05M WXM).
+  The primary smart contract reserve holding the majority of undistributed station rewards (see live balance below).
 - **Rewards Multisig**: [`arb:0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d`](https://arbiscan.io/address/0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d)  
   A Safe multisig (`safe.global`) used to replenish the Rewards Pool and fund reward boosts.
 - **Rewards Pool**: [`arb:0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b`](https://arbiscan.io/address/0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b)  

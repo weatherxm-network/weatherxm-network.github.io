@@ -1,0 +1,41 @@
+name: Update Live On-Chain Stats
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch live on-chain & network stats
+        run: node scripts/fetch-onchain-stats.mjs
+
+      - name: Publish stats.json to stats-data branch
+        run: |
+          mkdir -p /tmp/stats-branch
+          cp public/data/stats.json /tmp/stats-branch/stats.json
+          cd /tmp/stats-branch
+          git init -b stats-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: refresh live on-chain stats ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:refs/heads/stats-data --force
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

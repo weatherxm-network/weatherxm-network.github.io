@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T18:25:27.961Z",
+  "generatedAt": "2026-12-17T19:18:56.336Z",
   "blocks": {
-    "arbitrum": 528626632,
-    "ethereum": 26522695
+    "arbitrum": 534244416,
+    "ethereum": 26652107
   },
   "sources": {
     "arbitrumRpc": "https://arb1.arbitrum.io/rpc",
@@ -14,128 +14,20 @@
   "token": {
     "symbol": "WXM",
     "maxSupply": 100000000,
-    "priceUsd": 0.00845279180635003,
+    "priceUsd": 0.006858034311688078,
     "arbitrumContract": "0xB6093B61544572Ab42A0E43AF08aBaFD41bf25A6",
     "ethereumContract": "0xde654f497A563dd7A121c176a125dD2F11F13a83",
-    "arbitrumSupply": 57333465.74
+    "arbitrumSupply": 57380539.54
   },
   "rewards": {
-    "vaultBalanceWxm": 39036140,
-    "multisigBalanceWxm": 2237070.85,
-    "poolBalanceWxm": 5696881.45,
-    "totalUndistributedWxm": 46970092.3,
-    "totalAllocatedWxm": 13739913,
-    "lastRunWxm": 8013,
-    "last30DaysWxm": 194869,
+    "vaultBalanceWxm": 38736974,
+    "multisigBalanceWxm": 2363657.17,
+    "poolBalanceWxm": 5828401.03,
+    "totalUndistributedWxm": 46929032.2,
+    "totalAllocatedWxm": 13920490,
+    "lastRunWxm": 8250,
+    "last30DaysWxm": 235652,
     "dailyHistory30d": [
-      {
-        "date": "2026-10-31",
-        "dailyWxm": 7791.9,
-        "allocatedWxm": 7791.9,
-        "cumulativeWxm": 13552835.82
-      },
-      {
-        "date": "2026-11-01",
-        "dailyWxm": 7821.02,
-        "allocatedWxm": 7821.02,
-        "cumulativeWxm": 13560656.83
-      },
-      {
-        "date": "2026-11-02",
-        "dailyWxm": 7828.65,
-        "allocatedWxm": 7828.65,
-        "cumulativeWxm": 13568485.48
-      },
-      {
-        "date": "2026-11-03",
-        "dailyWxm": 7817.5,
-        "allocatedWxm": 7817.5,
-        "cumulativeWxm": 13576302.98
-      },
-      {
-        "date": "2026-11-04",
-        "dailyWxm": 7790.84,
-        "allocatedWxm": 7790.84,
-        "cumulativeWxm": 13584093.82
-      },
-      {
-        "date": "2026-11-05",
-        "dailyWxm": 7845.56,
-        "allocatedWxm": 7845.56,
-        "cumulativeWxm": 13591939.38
-      },
-      {
-        "date": "2026-11-06",
-        "dailyWxm": 7750.2,
-        "allocatedWxm": 7750.2,
-        "cumulativeWxm": 13599689.58
-      },
-      {
-        "date": "2026-11-07",
-        "dailyWxm": 7835.81,
-        "allocatedWxm": 7835.81,
-        "cumulativeWxm": 13607525.38
-      },
-      {
-        "date": "2026-11-08",
-        "dailyWxm": 7816.57,
-        "allocatedWxm": 7816.57,
-        "cumulativeWxm": 13615341.95
-      },
-      {
-        "date": "2026-11-09",
-        "dailyWxm": 7750.19,
-        "allocatedWxm": 7750.19,
-        "cumulativeWxm": 13623092.14
-      },
-      {
-        "date": "2026-11-10",
-        "dailyWxm": 7788.79,
-        "allocatedWxm": 7788.79,
-        "cumulativeWxm": 13630880.92
-      },
-      {
-        "date": "2026-11-11",
-        "dailyWxm": 7760.22,
-        "allocatedWxm": 7760.22,
-        "cumulativeWxm": 13638641.15
-      },
-      {
-        "date": "2026-11-12",
-        "dailyWxm": 7659.87,
-        "allocatedWxm": 7659.87,
-        "cumulativeWxm": 13646301.02
-      },
-      {
-        "date": "2026-11-13",
-        "dailyWxm": 7693.24,
-        "allocatedWxm": 7693.24,
-        "cumulativeWxm": 13653994.26
-      },
-      {
-        "date": "2026-11-14",
-        "dailyWxm": 7692.75,
-        "allocatedWxm": 7692.75,
-        "cumulativeWxm": 13661687.01
-      },
-      {
-        "date": "2026-11-15",
-        "dailyWxm": 7697.51,
-        "allocatedWxm": 7697.51,
-        "cumulativeWxm": 13669384.52
-      },
-      {
-        "date": "2026-11-16",
-        "dailyWxm": 7715.37,
-        "allocatedWxm": 7715.37,
-        "cumulativeWxm": 13677099.89
-      },
-      {
-        "date": "2026-11-17",
-        "dailyWxm": 7738.19,
-        "allocatedWxm": 7738.19,
-        "cumulativeWxm": 13684838.08
-      },
       {
         "date": "2026-11-18",
         "dailyWxm": 7738.99,
@@ -177,6 +69,138 @@
         "dailyWxm": 8013.09,
         "allocatedWxm": 8013.09,
         "cumulativeWxm": 13739913.86
+      },
+      {
+        "date": "2026-11-25",
+        "dailyWxm": 7997.35,
+        "allocatedWxm": 7997.35,
+        "cumulativeWxm": 13747911.22
+      },
+      {
+        "date": "2026-11-26",
+        "dailyWxm": 8080.67,
+        "allocatedWxm": 8080.67,
+        "cumulativeWxm": 13755991.88
+      },
+      {
+        "date": "2026-11-27",
+        "dailyWxm": 8245.63,
+        "allocatedWxm": 8245.63,
+        "cumulativeWxm": 13764237.52
+      },
+      {
+        "date": "2026-11-28",
+        "dailyWxm": 8247.94,
+        "allocatedWxm": 8247.94,
+        "cumulativeWxm": 13772485.46
+      },
+      {
+        "date": "2026-11-29",
+        "dailyWxm": 8233.77,
+        "allocatedWxm": 8233.77,
+        "cumulativeWxm": 13780719.22
+      },
+      {
+        "date": "2026-11-30",
+        "dailyWxm": 8206.83,
+        "allocatedWxm": 8206.83,
+        "cumulativeWxm": 13788926.05
+      },
+      {
+        "date": "2026-12-01",
+        "dailyWxm": 8019.89,
+        "allocatedWxm": 8019.89,
+        "cumulativeWxm": 13796945.94
+      },
+      {
+        "date": "2026-12-02",
+        "dailyWxm": 8253.1,
+        "allocatedWxm": 8253.1,
+        "cumulativeWxm": 13805199.05
+      },
+      {
+        "date": "2026-12-03",
+        "dailyWxm": 8216.38,
+        "allocatedWxm": 8216.38,
+        "cumulativeWxm": 13813415.42
+      },
+      {
+        "date": "2026-12-04",
+        "dailyWxm": 8198.3,
+        "allocatedWxm": 8198.3,
+        "cumulativeWxm": 13821613.72
+      },
+      {
+        "date": "2026-12-05",
+        "dailyWxm": 8296.08,
+        "allocatedWxm": 8296.08,
+        "cumulativeWxm": 13829909.81
+      },
+      {
+        "date": "2026-12-06",
+        "dailyWxm": 8284.83,
+        "allocatedWxm": 8284.83,
+        "cumulativeWxm": 13838194.63
+      },
+      {
+        "date": "2026-12-07",
+        "dailyWxm": 8227.18,
+        "allocatedWxm": 8227.18,
+        "cumulativeWxm": 13846421.81
+      },
+      {
+        "date": "2026-12-08",
+        "dailyWxm": 8258.45,
+        "allocatedWxm": 8258.45,
+        "cumulativeWxm": 13854680.27
+      },
+      {
+        "date": "2026-12-09",
+        "dailyWxm": 8199.41,
+        "allocatedWxm": 8199.41,
+        "cumulativeWxm": 13862879.68
+      },
+      {
+        "date": "2026-12-10",
+        "dailyWxm": 8240.59,
+        "allocatedWxm": 8240.59,
+        "cumulativeWxm": 13871120.27
+      },
+      {
+        "date": "2026-12-11",
+        "dailyWxm": 8169.64,
+        "allocatedWxm": 8169.64,
+        "cumulativeWxm": 13879289.9
+      },
+      {
+        "date": "2026-12-12",
+        "dailyWxm": 8199.01,
+        "allocatedWxm": 8199.01,
+        "cumulativeWxm": 13887488.91
+      },
+      {
+        "date": "2026-12-13",
+        "dailyWxm": 8223.37,
+        "allocatedWxm": 8223.37,
+        "cumulativeWxm": 13895712.28
+      },
+      {
+        "date": "2026-12-14",
+        "dailyWxm": 8262.59,
+        "allocatedWxm": 8262.59,
+        "cumulativeWxm": 13903974.87
+      },
+      {
+        "date": "2026-12-15",
+        "dailyWxm": 8265.79,
+        "allocatedWxm": 8265.79,
+        "cumulativeWxm": 13912240.66
+      },
+      {
+        "date": "2026-12-16",
+        "dailyWxm": 8250.24,
+        "allocatedWxm": 8250.24,
+        "cumulativeWxm": 13920490.9
       }
     ]
   },
@@ -199,36 +223,36 @@
     "hedgeyLockupExplorerUrl": "https://etherscan.io/token/0xde654f497A563dd7A121c176a125dD2F11F13a83?a=0x1961A23409CA59EEDCA6a99c97E4087DaD752486"
   },
   "network": {
-    "totalStations": 9874,
-    "activeStations": 5371,
-    "highQualityStations": 4058,
+    "totalStations": 9880,
+    "activeStations": 5369,
+    "highQualityStations": 3935,
     "avgQod": 85,
     "uptimePct": 54,
     "growth30d": [
       {
-        "date": "2026-11-27",
-        "stations": 9871
+        "date": "2026-12-15",
+        "stations": 9880
       },
       {
-        "date": "2026-11-28",
-        "stations": 9873
+        "date": "2026-12-16",
+        "stations": 9880
       },
       {
-        "date": "2026-11-29",
-        "stations": 9874
+        "date": "2026-12-17",
+        "stations": 9880
       }
     ],
     "health30d": [
       {
-        "date": "2026-11-27",
+        "date": "2026-12-15",
+        "uptime": 53
+      },
+      {
+        "date": "2026-12-16",
         "uptime": 54
       },
       {
-        "date": "2026-11-28",
-        "uptime": 54
-      },
-      {
-        "date": "2026-11-29",
+        "date": "2026-12-17",
         "uptime": 54
       }
     ]
@@ -241,7 +265,7 @@
       "address": "0x93F1A412050BaB0C317844361E4cC801ED5aca72",
       "type": "Smart Contract",
       "purpose": "Primary reserve for station rewards emissions",
-      "balanceWxm": 39036140,
+      "balanceWxm": 38736974,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0x93F1A412050BaB0C317844361E4cC801ED5aca72"
     },
@@ -252,7 +276,7 @@
       "address": "0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b",
       "type": "Smart Contract",
       "purpose": "Active on-chain pool distributing daily station rewards",
-      "balanceWxm": 5696881.45,
+      "balanceWxm": 5828401.03,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0x2CDBa04dcFD3999ef3FDa00121b23c693AF4041b"
     },
@@ -263,7 +287,7 @@
       "address": "0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d",
       "type": "Safe Multisig",
       "purpose": "Operational multisig managing reward distribution runs",
-      "balanceWxm": 2237070.85,
+      "balanceWxm": 2363657.17,
       "balanceUsdc": 0,
       "explorerUrl": "https://arbiscan.io/address/0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d"
     },

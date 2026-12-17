@@ -28,7 +28,7 @@ export default defineConfig({
     ],
     footer: {
       message: '<a href="/terms-of-use.pdf">Terms of Use</a> | <a href="/privacy-policy.pdf">Privacy Policy</a>',
-      copyright: '2026 <span style="color: red;">&hearts;</span> WeatherXM Network Association',
+      copyright: `${new Date().getFullYear()} <span style="color: red;">&hearts;</span> WeatherXM Network Association`,
     },
     search: {
       provider: 'local'
