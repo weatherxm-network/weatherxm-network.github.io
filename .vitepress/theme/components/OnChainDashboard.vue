@@ -124,8 +124,18 @@ const supportersLive = computed(() => {
   }
 })
 
-/* Bucket 3 — Association Treasury (schedule: 5y linear) */
+/* Bucket 3 — Association Treasury (schedule: 5y linear + live ETH Treasury balance) */
+const TREASURY_ETH_ADDRESS = '0xc506e1f48bc62e5659707c7dc4a5005f71c9ef26'
 const treasuryUnlocked = computed(() => TREASURY_ALLOCATION * linearProgress(TOKEN_LAUNCH, TREASURY_END))
+const treasuryEthWxm = computed(() => {
+  const ethWallet = (stats.value?.wallets ?? []).find(
+    (w) => w.address?.toLowerCase() === TREASURY_ETH_ADDRESS
+  )
+  return ethWallet ? Math.max(0, Number(ethWallet.balanceWxm ?? ethWallet.wxmBalance ?? 0)) : TREASURY_ALLOCATION
+})
+const treasuryDeployed = computed(() => Math.min(TREASURY_ALLOCATION, Math.max(0, TREASURY_ALLOCATION - treasuryEthWxm.value)))
+const treasuryUnlockedRemaining = computed(() => Math.max(0, treasuryUnlocked.value - treasuryDeployed.value))
+const treasuryLocked = computed(() => Math.max(0, TREASURY_ALLOCATION - treasuryUnlocked.value))
 
 /* Bucket 4 — Market Supply (live) */
 const marketHeld = computed(() => Math.min(MARKET_ALLOCATION, bootstrapHeldWxm.value))
@@ -145,10 +155,11 @@ const supplyConclusion = computed(() => {
     : 0
   const supportersLocked = Math.max(0, SUPPORTERS_ALLOCATION - supportersUnlocked.value)
 
-  const treasuryLocked = Math.max(0, TREASURY_ALLOCATION - treasuryUnlocked.value)
-  const treasuryUnlockedUnmoved = treasuryUnlocked.value
+  const treasuryGranted = treasuryDeployed.value
+  const treasuryUnlockedUnmoved = treasuryUnlockedRemaining.value
+  const treasuryStillLocked = treasuryLocked.value
 
-  const circulating = claimedRewards + marketDeployed.value + supportersWithdrawn
+  const circulating = claimedRewards + marketDeployed.value + supportersWithdrawn + treasuryGranted
   const unlockedUnmoved =
     poolRewards + supportersUnlockedUnmoved + treasuryUnlockedUnmoved + marketHeld.value
   const lockedReserve = Math.max(0, MAX_SUPPLY - circulating - unlockedUnmoved)
@@ -160,13 +171,14 @@ const supplyConclusion = computed(() => {
     claimedRewards,
     marketDeployed: marketDeployed.value,
     supportersWithdrawn,
+    treasuryGranted,
     poolRewards,
     supportersUnlockedUnmoved,
     treasuryUnlockedUnmoved,
     marketHeld: marketHeld.value,
     reserveRewards,
     supportersLocked,
-    treasuryLocked
+    treasuryLocked: treasuryStillLocked
   }
 })
 
@@ -464,19 +476,25 @@ onBeforeUnmount(() => {
               <div class="wxm-bucket-name">Association Treasury</div>
               <div class="wxm-bucket-alloc">10M &middot; 10%</div>
             </div>
-            <div class="wxm-bucket-rule">5-year linear unlock &middot; May 2024 → May 2029 &middot; ecosystem development</div>
+            <div class="wxm-bucket-rule">5-year linear unlock &middot; May 2024 → May 2029 &middot; ecosystem grants &amp; development</div>
             <div class="wxm-bucket-bar">
-              <div :style="{ width: pct(treasuryUnlocked, TREASURY_ALLOCATION), background: COLORS.treasuryUnlocked }"></div>
-              <div :style="{ width: pct(TREASURY_ALLOCATION - treasuryUnlocked, TREASURY_ALLOCATION), background: COLORS.treasuryLocked }"></div>
+              <div v-if="treasuryDeployed > 0" :style="{ width: pct(treasuryDeployed, TREASURY_ALLOCATION), background: '#22c55e' }"></div>
+              <div :style="{ width: pct(treasuryUnlockedRemaining, TREASURY_ALLOCATION), background: COLORS.treasuryUnlocked }"></div>
+              <div :style="{ width: pct(treasuryLocked, TREASURY_ALLOCATION), background: COLORS.treasuryLocked }"></div>
             </div>
             <div class="wxm-bucket-rows">
-              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryUnlocked }"></i><span>Unlocked to date</span><strong>{{ formatCompactWxm(treasuryUnlocked) }}</strong></div>
-              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryLocked }"></i><span>Still locked</span><strong>{{ formatCompactWxm(TREASURY_ALLOCATION - treasuryUnlocked) }}</strong></div>
+              <div v-if="treasuryDeployed > 0" class="wxm-bucket-row">
+                <i style="background:#22c55e"></i>
+                <span><a href="/news/2027-license-bridge-and-open-source-grant">Granted / deployed</a> (from unlocked)</span>
+                <strong>{{ formatCompactWxm(treasuryDeployed) }}</strong>
+              </div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryUnlocked }"></i><span>Unlocked, still in Treasury</span><strong>{{ formatCompactWxm(treasuryUnlockedRemaining) }}</strong></div>
+              <div class="wxm-bucket-row"><i :style="{ background: COLORS.treasuryLocked }"></i><span>Still locked (through May 2029)</span><strong>{{ formatCompactWxm(treasuryLocked) }}</strong></div>
               <div class="wxm-bucket-row is-highlight"><i :style="{ background: COLORS.treasury }"></i><span>Held on-chain in Association Safes</span><strong>{{ formatCompactWxm(assocHeldWxm) }}</strong></div>
             </div>
             <div class="wxm-bucket-status">
               <span class="wxm-status-badge is-live">Live</span>
-              Treasury, Revenue &amp; Ops Safes on Ethereum + Arbitrum
+              {{ formatCompactWxm(treasuryEthWxm) }} untouched in ETH Treasury &middot; Revenue &amp; Ops Safes live on ETH + ARB
             </div>
           </div>
 
@@ -537,7 +555,8 @@ onBeforeUnmount(() => {
                 Actually left protocol vaults &amp; vesting contracts:
                 {{ formatCompactWxm(supplyConclusion.claimedRewards) }} claimed station rewards +
                 {{ formatCompactWxm(supplyConclusion.marketDeployed) }} market supply +
-                {{ formatCompactWxm(supplyConclusion.supportersWithdrawn) }} withdrawn by supporters.
+                {{ formatCompactWxm(supplyConclusion.supportersWithdrawn) }} withdrawn by supporters<template v-if="supplyConclusion.treasuryGranted > 0"> +
+                {{ formatCompactWxm(supplyConclusion.treasuryGranted) }} ecosystem grants</template>.
               </div>
             </div>
 

@@ -24,7 +24,7 @@ Security and custody reference for the `$WXM` token, protocol reward contracts, 
 
 | Role / ENS | Chain | Address | Signer Threshold |
 |:-|:-|:-|:-|
-| Treasury (`treasury.weatherxm.eth`) | Ethereum | [`0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26) | 5/8 |
+| Treasury (`treasury.weatherxm.eth`) | Ethereum | [`0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26) | 2/5 |
 | Revenue (`revenue.weatherxm.eth`) | Ethereum & Arbitrum | [`0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326`](https://arbiscan.io/address/0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326) / [ETH](https://etherscan.io/address/0xFf1AD9961b9D28dB7981CFb19E91AC0cF84Ed326) | 5/7 |
 | Operations (`operations.weatherxm.eth`) | Ethereum | [`0x35fe44D65b328245B1877F030eAc812B1F91d09a`](https://etherscan.io/address/0x35fe44D65b328245B1877F030eAc812B1F91d09a) | 2/4 |
 | Operations (`operations.weatherxm.eth`) | Arbitrum | [`0x110008A4817bCa2072fc9CeA277c9C73802939C2`](https://arbiscan.io/address/0x110008A4817bCa2072fc9CeA277c9C73802939C2) | 2/4 |

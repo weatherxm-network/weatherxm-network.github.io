@@ -6,13 +6,11 @@ In order to establish a price discovery mechanism, and allow teams to invest, in
 build on top of the WeatherXM Dataset, we will auction four licenses that allow their holders
 to use our dataset commercially.
 
-::: info Current License Holders
+::: info Q1 2027 Interim Commercial License Bridge (1 Jan – 31 Mar 2027)
 
-[The 2026 Data License Auction has ended](https://paragraph.com/@weatherxm/two-winners-for-2026-data-licenses). 
+Ahead of the upcoming **Tokenomics v2** community vote in Q1 2027, the Association Board has approved a **3-month, non-exclusive interim license bridge** (1 January – 31 March 2027) for **WeatherXM AG** at `25,000 WXM` (pro-rata of the 100,000 WXM annual rate) so WeatherXM Pro and existing commercial customers continue without interruption. The bridge expires automatically on 31 March 2027.
 
-The following organizations hold commercial data licenses for 2026:
-- **WeatherXM AG** (Zug, Switzerland)
-- **Zeus Bittensor Subnet** (ORPHEUS AI B.V., Netherlands)
+Read the full [Heading into 2027 announcement](/news/2027-license-bridge-and-open-source-grant) · Archive: [2026 Data License Auction winners](/news/two-winners-for-2026-data-licenses).
 
 :::
 

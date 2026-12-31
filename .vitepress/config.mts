@@ -24,7 +24,7 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Learn more', link: '/docs/association' },
       { text: 'On-Chain Stats', link: '/#on-chain-analytics' },
-      { text: 'News', link: 'https://paragraph.com/@weatherxm' },
+      { text: 'News', link: '/news/' },
     ],
     footer: {
       message: '<a href="/terms-of-use.pdf">Terms of Use</a> | <a href="/privacy-policy.pdf">Privacy Policy</a>',
@@ -34,6 +34,13 @@ export default defineConfig({
       provider: 'local'
     },
     sidebar: [
+      {
+        text: 'News & Updates',
+        items: [
+          { text: 'All Updates', link: '/news/' },
+          { text: 'Heading into 2027', link: '/news/2027-license-bridge-and-open-source-grant' },
+        ]
+      },
       {
         text: 'Association',
         items: [
