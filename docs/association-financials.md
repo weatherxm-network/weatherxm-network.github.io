@@ -28,7 +28,7 @@ Because commercial data license auctions are settled in `$WXM`, the Association 
 
 ### Treasury & Operational Wallets
 
-- **Treasury ETH (`treasury.weatherxm.eth`, 5/8 Safe)**: [`eth:0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26)
+- **Treasury ETH (`treasury.weatherxm.eth`, 2/5 Safe)**: [`eth:0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26)
 - **Treasury ARB**: [`arb:0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3`](https://arbiscan.io/address/0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3)
 
 | Wallet | ENS / Safe Threshold | Address | Type |
@@ -37,7 +37,7 @@ Because commercial data license auctions are settled in `$WXM`, the Association 
 | Operational ETH | `operations.weatherxm.eth` (2/4 Safe) | [`0x35fe44D65b328245B1877F030eAc812B1F91d09a`](https://etherscan.io/address/0x35fe44D65b328245B1877F030eAc812B1F91d09a) | Liquid |
 | Operational ARB | `operations.weatherxm.eth` (2/4 Safe) | [`0x110008A4817bCa2072fc9CeA277c9C73802939C2`](https://arbiscan.io/address/0x110008A4817bCa2072fc9CeA277c9C73802939C2) | Liquid |
 | Market Bootstrap (ETH/ARB) | — | [`0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260`](https://etherscan.io/address/0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260) / [ARB](https://arbiscan.io/address/0xE4b785D9A620aB5A2f7a4e6618f8b3b150797260) | Liquid |
-| Treasury ETH | `treasury.weatherxm.eth` (5/8 Safe) | [`0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26) | Vested |
+| Treasury ETH | `treasury.weatherxm.eth` (2/5 Safe) | [`0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26`](https://etherscan.io/address/0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26) | Vested |
 | Treasury ARB | — | [`0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3`](https://arbiscan.io/address/0xe09471Ab9b3f8c45D7EBAdA73eC51F22776AFca3) | Vested |
 | Rewards Multisig / Boost | Safe Multisig | [`0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d`](https://arbiscan.io/address/0xb99401dBBc3576738b6Cd28F62aC35e4cA2Bd03d) | Liquid |
 | DAO Active Buyback Wallet (ARB) | — | [`0x22EB100addBE655f64a6cbA3b6a4F26021708b3F`](https://arbiscan.io/address/0x22EB100addBE655f64a6cbA3b6a4F26021708b3F) | Liquid |

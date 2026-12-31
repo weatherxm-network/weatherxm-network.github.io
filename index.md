@@ -38,4 +38,16 @@ features:
     link: /docs/governance
 ---
 
+<div class="wxm-home-announce-wrap">
+  <a class="wxm-home-announce" href="/news/2027-license-bridge-and-open-source-grant">
+    <img src="/images/2026-2027-banner.png" alt="Heading into 2027 — WeatherXM Network Association" class="wxm-home-announce-img" />
+    <div class="wxm-home-announce-copy">
+      <div class="wxm-news-meta"><span class="wxm-news-badge">2026 → 2027</span><span>December 31, 2026</span></div>
+      <h3>Heading into 2027: a license bridge and an open-source grant</h3>
+      <p>Two updates before the year turns: a Q1 2027 commercial data license bridge ahead of Tokenomics v2, and a 4M WXM open-source ecosystem grant.</p>
+      <span class="wxm-news-readmore">Read announcement →</span>
+    </div>
+  </a>
+</div>
+
 <OnChainDashboard />

@@ -208,7 +208,7 @@ const WALLET_DEFS = [
     ens: 'treasury.weatherxm.eth',
     chain: 'Ethereum',
     address: '0xC506E1f48bC62e5659707c7DC4A5005F71C9EF26',
-    type: 'Safe 5/8',
+    type: 'Safe 2/5',
     purpose: 'Ethereum DAO treasury multisig',
     checkUsdc: false,
   },
